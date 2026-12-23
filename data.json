@@ -1,0 +1,126 @@
+{
+  "updated_at": "2026-12-23T11:25:00-08:00",
+  "alert_schedule": "05:00 PST",
+  "lead_headline": {
+    "status": "PRE-CLIFF WATCH",
+    "title": "FEB 2027 DRONE COMPONENT CLIFF: Watch BOM & magnet friction ahead of Jan 10 truce expiration.",
+    "severity": "amber"
+  },
+  "cliffs": [
+    {
+      "date": "2027-01-01",
+      "label": "Pentagon magnet sourcing rules & waiver scrutiny",
+      "tier": "high"
+    },
+    {
+      "date": "2027-01-10",
+      "label": "U.S.-China trade truce / rare-earth suspension check",
+      "tier": "critical"
+    },
+    {
+      "date": "2027-01-27",
+      "label": "Antimony, gallium & germanium pause expiration",
+      "tier": "high"
+    },
+    {
+      "date": "2027-02-09",
+      "label": "Section 232 drone-component tariff step-up",
+      "tier": "watch"
+    }
+  ],
+  "leverage_baseline": {
+    "refined_rare_earth_share_pct": 91,
+    "sintered_magnet_share_pct": 94,
+    "primary_channel": "licensing delays & targeted industrial fines"
+  },
+  "tickers": [
+    {
+      "ticker": "NVDA",
+      "bucket": "critical",
+      "verified_anchor": "2026-12-22",
+      "price": 134.93,
+      "change_5d_pct": 13.2,
+      "change_15d_pct": -13.9,
+      "change_1m_pct": -18.2,
+      "divergence": "High Risk / Volatility",
+      "note": "ECMA signature suspense & export-compliance sensitivity."
+    },
+    {
+      "ticker": "TSLA",
+      "bucket": "critical",
+      "verified_anchor": "2026-12-22",
+      "price": 392.16,
+      "change_5d_pct": 7.1,
+      "change_15d_pct": -7.6,
+      "change_1m_pct": 1.7,
+      "divergence": "Price Up / Policy Watch",
+      "note": "Magnet/battery supply chain & China retaliation overhang."
+    },
+    {
+      "ticker": "AAPL",
+      "bucket": "critical",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Tariff Pass-Through",
+      "note": "Hardware assembly & tariff exposure; replace nulls with latest close."
+    },
+    {
+      "ticker": "GLD",
+      "bucket": "hedge",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Macro Hedge",
+      "note": "Safe-haven demand during truce brinkmanship."
+    },
+    {
+      "ticker": "UCO",
+      "bucket": "hedge",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "2x Leveraged Swing",
+      "note": "High volatility drag; reacts to energy/sanctions shocks."
+    },
+    {
+      "ticker": "VOO",
+      "bucket": "index",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Core Spillover",
+      "note": "Mega-cap tech concentration overlaps with SPY and single names."
+    },
+    {
+      "ticker": "SPY",
+      "bucket": "index",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Core Spillover",
+      "note": "Broad index benchmark; check overlap with VOO."
+    },
+    {
+      "ticker": "FDRXX",
+      "bucket": "stabilizer",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Cash / Dry Powder",
+      "note": "Low direct geopolitical beta."
+    }
+  ]
+}
