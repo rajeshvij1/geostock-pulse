@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:25:00-08:00",
+  "updated_at": "2026-12-23T21:39:00-08:00",
   "alert_schedule": "05:00 PST",
   "lead_headline": {
     "status": "PRE-CLIFF WATCH",
@@ -43,7 +43,11 @@
       "change_15d_pct": -13.9,
       "change_1m_pct": -18.2,
       "divergence": "High Risk / Volatility",
-      "note": "ECMA signature suspense & export-compliance sensitivity."
+      "note": "ECMA signature suspense & export-compliance sensitivity.",
+      "priced_in_stage": "Run-Up",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "Strong 5D bounce off 1M lows (+13.2%). Wait for signature/veto clarity before chasing."
     },
     {
       "ticker": "TSLA",
@@ -54,7 +58,11 @@
       "change_15d_pct": -7.6,
       "change_1m_pct": 1.7,
       "divergence": "Price Up / Policy Watch",
-      "note": "Magnet/battery supply chain & China retaliation overhang."
+      "note": "Magnet/battery supply chain & China retaliation overhang.",
+      "priced_in_stage": "Run-Up",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "Moderately extended over 5D (+7.1%) ahead of Jan 10 truce; watch China retaliation headlines."
     },
     {
       "ticker": "AAPL",
@@ -65,7 +73,11 @@
       "change_15d_pct": null,
       "change_1m_pct": null,
       "divergence": "Tariff Pass-Through",
-      "note": "Hardware assembly & tariff exposure; replace nulls with latest close."
+      "note": "Hardware assembly & tariff exposure; replace nulls with latest close.",
+      "priced_in_stage": "Unpriced / Verify",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "Fill latest close & 5D % to check if tariff risk is already priced in."
     },
     {
       "ticker": "GLD",
@@ -76,51 +88,12 @@
       "change_15d_pct": null,
       "change_1m_pct": null,
       "divergence": "Macro Hedge",
-      "note": "Safe-haven demand during truce brinkmanship."
+      "note": "Safe-haven demand during truce brinkmanship.",
+      "priced_in_stage": "Early (Base)",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "Pre-event hedge candidate ahead of Jan 10 truce and Feb 9 tariff windows."
     },
     {
       "ticker": "UCO",
       "bucket": "hedge",
-      "verified_anchor": "est",
-      "price": null,
-      "change_5d_pct": null,
-      "change_15d_pct": null,
-      "change_1m_pct": null,
-      "divergence": "2x Leveraged Swing",
-      "note": "High volatility drag; reacts to energy/sanctions shocks."
-    },
-    {
-      "ticker": "VOO",
-      "bucket": "index",
-      "verified_anchor": "est",
-      "price": null,
-      "change_5d_pct": null,
-      "change_15d_pct": null,
-      "change_1m_pct": null,
-      "divergence": "Core Spillover",
-      "note": "Mega-cap tech concentration overlaps with SPY and single names."
-    },
-    {
-      "ticker": "SPY",
-      "bucket": "index",
-      "verified_anchor": "est",
-      "price": null,
-      "change_5d_pct": null,
-      "change_15d_pct": null,
-      "change_1m_pct": null,
-      "divergence": "Core Spillover",
-      "note": "Broad index benchmark; check overlap with VOO."
-    },
-    {
-      "ticker": "FDRXX",
-      "bucket": "stabilizer",
-      "verified_anchor": "est",
-      "price": null,
-      "change_5d_pct": null,
-      "change_15d_pct": null,
-      "change_1m_pct": null,
-      "divergence": "Cash / Dry Powder",
-      "note": "Low direct geopolitical beta."
-    }
-  ]
-}
