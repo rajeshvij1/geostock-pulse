@@ -97,3 +97,62 @@
     {
       "ticker": "UCO",
       "bucket": "hedge",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "2x Leveraged Swing",
+      "note": "High volatility drag; reacts to energy/sanctions shocks.",
+      "priced_in_stage": "Event-Driven",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "2x leveraged decay risk; use only for short tactical shocks, not pre-cliff holds."
+    },
+    {
+      "ticker": "VOO",
+      "bucket": "index",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Core Spillover",
+      "note": "Mega-cap tech concentration overlaps with SPY and single names.",
+      "priced_in_stage": "Core / Neutral",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "Baseline benchmark; tracks broad spillover rather than single-event alpha."
+    },
+    {
+      "ticker": "SPY",
+      "bucket": "index",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Core Spillover",
+      "note": "Broad index benchmark; check overlap with VOO.",
+      "priced_in_stage": "Core / Neutral",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "Baseline benchmark; overlaps heavily with VOO."
+    },
+    {
+      "ticker": "FDRXX",
+      "bucket": "stabilizer",
+      "verified_anchor": "est",
+      "price": null,
+      "change_5d_pct": null,
+      "change_15d_pct": null,
+      "change_1m_pct": null,
+      "divergence": "Cash / Dry Powder",
+      "note": "Low direct geopolitical beta.",
+      "priced_in_stage": "Dry Powder",
+      "volume_ratio_20d": null,
+      "rsi_14": null,
+      "pre_event_note": "Reserve cash for post-headline dips or unpriced beneficiary entries."
+    }
+  ]
+}
