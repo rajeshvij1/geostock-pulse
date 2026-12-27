@@ -1,10 +1,21 @@
 {
-  "updated_at": "2026-12-27T17:02:23+00:00",
+  "updated_at": "2026-12-27T17:36:27+00:00",
   "alert_schedule": "05:00 PST",
   "lead_headline": {
-    "status": "ACTIVE ENFORCEMENT",
-    "title": "MIIT RARE-EARTH CRACKDOWN: 6\u201310\u00d7 fines & shutdowns for quota violations (>30% over or unlicensed) + 10/100t recycling feedstock caps.",
-    "severity": "red"
+    "status": "LIVE ALERT",
+    "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs \u2014 MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
+    "severity": "red",
+    "source": "Tom's Hardware",
+    "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNRWxuVUZrczBfS0tFQWZpS3c0VGY1ZEFiZ2t5enBDS0NzdHhOVEQ0Q1BfdDVVa3kwNGhqS3hxUkVnMmk5LW9mZTdXMVpYMHg4N3FERkxJclNGa0Zod0NHVDlQRWdyRzZQc3ZMVDc1V242VW5PZ3NUd2V6RVR1TkRCY1ZNVnNxdEd5MW5XaU81RU93bzhaN2kxOEhGZGdRdGNqenYxXzhVNl9TOWQ1QjVGOEgwLXlIMWZZX1NLTGRqd3hLQU83S2RIeFY1akdlYThBZnBmRHJMZjhZX3FjRVB4RldGX3dHUE1MV1VOeE81VkFLTEtGT1BUd1IySE51ejRWYVVVbW5qaHFRQnluZVF2ODFyWmwwX08xcDVWR3JBcjZ4UTNyLU10U3RkamZ3WVAzcEhDbGVMTWEyTVJQZEVHRTVTOVd0SmhnTG5fOHZWblRFWUxPNlJncnFqbjRXc2g4THc?oc=5",
+    "affected_tickers": [
+      "MP",
+      "USAR",
+      "CRML",
+      "UUUU",
+      "SLI",
+      "LAC"
+    ],
+    "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
   },
   "cliffs": [
     {
@@ -47,7 +58,14 @@
       "priced_in_stage": "Run-Up",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "Strong 5D bounce off 1M lows (+13.2%). Wait for signature/veto clarity before chasing."
+      "pre_event_note": "Strong 5D bounce off 1M lows (+13.2%). Wait for signature/veto clarity before chasing.",
+      "sparkline_5d": [
+        141.22,
+        141.44,
+        134.93,
+        140.81,
+        141.83
+      ]
     },
     {
       "ticker": "TSLA",
@@ -62,7 +80,14 @@
       "priced_in_stage": "Run-Up",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "Moderately extended over 5D (+7.1%) ahead of Jan 10 truce; watch China retaliation headlines."
+      "pre_event_note": "Moderately extended over 5D (+7.1%) ahead of Jan 10 truce; watch China retaliation headlines.",
+      "sparkline_5d": [
+        393.33,
+        391.54,
+        392.16,
+        394.02,
+        393.52
+      ]
     },
     {
       "ticker": "AAPL",
@@ -77,7 +102,14 @@
       "priced_in_stage": "Unpriced / Verify",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "Fill latest close & 5D % to check if tariff risk is already priced in."
+      "pre_event_note": "Fill latest close & 5D % to check if tariff risk is already priced in.",
+      "sparkline_5d": [
+        337.76,
+        342.01,
+        341.54,
+        342.43,
+        345.67
+      ]
     },
     {
       "ticker": "GLD",
@@ -92,7 +124,14 @@
       "priced_in_stage": "Early (Base)",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "Pre-event hedge candidate ahead of Jan 10 truce and Feb 9 tariff windows."
+      "pre_event_note": "Pre-event hedge candidate ahead of Jan 10 truce and Feb 9 tariff windows.",
+      "sparkline_5d": [
+        333.99,
+        331.29,
+        329.68,
+        331.31,
+        332.44
+      ]
     },
     {
       "ticker": "UCO",
@@ -107,7 +146,14 @@
       "priced_in_stage": "Event-Driven",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "2x leveraged decay risk; use only for short tactical shocks, not pre-cliff holds."
+      "pre_event_note": "2x leveraged decay risk; use only for short tactical shocks, not pre-cliff holds.",
+      "sparkline_5d": [
+        47.02,
+        48.06,
+        49.75,
+        47.44,
+        46.24
+      ]
     },
     {
       "ticker": "VOO",
@@ -122,7 +168,14 @@
       "priced_in_stage": "Core / Neutral",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "Baseline benchmark; tracks broad spillover rather than single-event alpha."
+      "pre_event_note": "Baseline benchmark; tracks broad spillover rather than single-event alpha.",
+      "sparkline_5d": [
+        668.66,
+        672.5,
+        669.94,
+        675.39,
+        680.68
+      ]
     },
     {
       "ticker": "SPY",
@@ -137,7 +190,14 @@
       "priced_in_stage": "Core / Neutral",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "Baseline benchmark; overlaps heavily with VOO."
+      "pre_event_note": "Baseline benchmark; overlaps heavily with VOO.",
+      "sparkline_5d": [
+        727.39,
+        731.48,
+        728.7,
+        734.44,
+        740.23
+      ]
     },
     {
       "ticker": "FDRXX",
@@ -152,7 +212,233 @@
       "priced_in_stage": "Dry Powder",
       "volume_ratio_20d": null,
       "rsi_14": null,
-      "pre_event_note": "Reserve cash for post-headline dips or unpriced beneficiary entries."
+      "pre_event_note": "Reserve cash for post-headline dips or unpriced beneficiary entries.",
+      "sparkline_5d": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
     }
-  ]
+  ],
+  "news_events": {
+    "rare_earths": [
+      {
+        "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs \u2014 MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
+        "source": "Tom's Hardware",
+        "published": "Sat, 26 Dec 2026 13:30:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNRWxuVUZrczBfS0tFQWZpS3c0VGY1ZEFiZ2t5enBDS0NzdHhOVEQ0Q1BfdDVVa3kwNGhqS3hxUkVnMmk5LW9mZTdXMVpYMHg4N3FERkxJclNGa0Zod0NHVDlQRWdyRzZQc3ZMVDc1V242VW5PZ3NUd2V6RVR1TkRCY1ZNVnNxdEd5MW5XaU81RU93bzhaN2kxOEhGZGdRdGNqenYxXzhVNl9TOWQ1QjVGOEgwLXlIMWZZX1NLTGRqd3hLQU83S2RIeFY1akdlYThBZnBmRHJMZjhZX3FjRVB4RldGX3dHUE1MV1VOeE81VkFLTEtGT1BUd1IySE51ejRWYVVVbW5qaHFRQnluZVF2ODFyWmwwX08xcDVWR3JBcjZ4UTNyLU10U3RkamZ3WVAzcEhDbGVMTWEyTVJQZEVHRTVTOVd0SmhnTG5fOHZWblRFWUxPNlJncnFqbjRXc2g4THc?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "MP",
+          "USAR",
+          "CRML",
+          "UUUU",
+          "SLI",
+          "LAC"
+        ],
+        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+      },
+      {
+        "title": "China brings new rules in rare earth metals oversupply as US tightens AI chip export controls: 10 times f - The Times of India",
+        "source": "The Times of India",
+        "published": "Sun, 27 Dec 2026 08:50:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxPZUF4WnNDakl3SmNrUThoQUcwNFJKWk5ndjZGb3BRMXNJU3A4VFRkaVVfZkp3UmpNWEE3VzVGZGJQM2FTaDNKX3FISkJsV0RSWUp2dDNPUlNPYVg0YXRDSURzWXpJbVRXT3Z2QW91bWFHdy1FMjNyUkNCQ0hlNk9NR3V6bzZrXzhEN2RYWkNBS1M1c05HOVhvcVZQWmFsc3luQW5yS2x2SFZFQlY3bVFsZzF4cFliRjlEYm5zeWpKMm5KeDBaOFJKbTFZa0sxUGk1OWI1TmdqSlFLU0hjTEd0WktPQUNFclcyQ1Jmd3VMVUdlbnFuWVg1cE44Mk1WRjl2TzZlMTJxbjN5NnVPUExnX3JJUHlSWFBrTDRJRGtUTWR3ZUxMWXpFNkdoSGZKUmczWFk00gG4AkFVX3lxTE84UDVyY2VMTjYzM013LWhHU29CcU1DbS1VNHVNT1JpNWhZRV9qaWh0VW5MR3lfSV9SVGVyUjI0V0VMaFpWWkd2cVc5eF96RUctTjE0S1J2aElsazFSbk1rUXhXakg5Y3VnZmNxUGxweV9uczhpUkRuRWZvUC1JMmpDMFpueHpHTHhySFhJbUNTNG9XS19JU2M2R2tta0V0dG8xWTVYSTRTeFhrZkJoSHZmbV9oZWhtMlJUbDVaeUZJOHNTemFObnBCNDRJa1kzNFVuaThrUTJwMlEzc2x4NjhyVXlpU0tRZGVfczA2ZVI3U1JsU0FnNGpsaTVrcEMtZ3JlcDZNNUl1aFNnb1kxaERpcF90WkZNek8tUjNOYnRMSDlBYy1vS0M5Vk83OS1Rd1lYRmVMREdPeQ?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "MP",
+          "USAR",
+          "CRML",
+          "UUUU",
+          "SLI",
+          "LAC"
+        ],
+        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+      },
+      {
+        "title": "US-China Truce Extension Leaves Rare Earth Supply Tied to Chinese Licenses - Crux Investor",
+        "source": "Crux Investor",
+        "published": "Sat, 26 Dec 2026 11:51:12 GMT",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZHJNQlRfc1BVM0tTQjZDcm15NEZhRTIySEhHd1lzb3lfZ1ZNOVpHbnNDdzhuV212bnVNYU5UX2ZBWGF4VFJYQlFKSWdoRk1zLVhtaXFRUFR4Zm95ZmhFZW40dk1SU1RUNmxUcUtiN3hBOTdiclIxeEV5aUEtYUtQV2hTRm5ZUmFTdEs5Y2l2Ry1ONUZuVlY4d0NuQ3ZTSXlmdU00QjRIWFlzLWVXUnc?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "MP",
+          "USAR",
+          "CRML",
+          "UUUU",
+          "SLI",
+          "LAC"
+        ],
+        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+      },
+      {
+        "title": "Japan Unveils $2.3B Deep-Sea Rare Earth Plan to Cut China Reliance - ClashReport",
+        "source": "ClashReport",
+        "published": "Sun, 27 Dec 2026 00:33:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1phLXRkbFFPSnVaOGNvT25uUFh2aGRsS2ctaUxFMnFuX1hTckZBOEV3cy1nWjd5dWEwalBUTEFPdjhmT21JM0lXTXFNQW55TUJtV2l5WThtNHZIbGdzOGNUV1F2VnkyNDA3TjdNVnBqNThZd1paS2FtWS1NZmFhc2kxSTRPSm4wUHk1UXZpMDFPdi1tNEo5YkFrSHVlLVhsbXAxQXl6aEFGRHdLcDdCX3hHdlRvVUE?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "MP",
+          "USAR",
+          "CRML",
+          "UUUU",
+          "SLI",
+          "LAC"
+        ],
+        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+      },
+      {
+        "title": "US-China trade truce extension dispels fears of rare earth ban - Asia Times",
+        "source": "Asia Times",
+        "published": "Thu, 24 Dec 2026 22:29:10 GMT",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZWlkQzNZMGRVOURaVHlmbGhOYkVPd0xBcjZpV1hpQmdYZW82dWFjMVZqTGVMbGZPdEN2QnZDVmR2TklpZDNzc01EcF9XeTVKd3V6cWg1ZVFkRE1sa1hVQXBBLXRydWxLcF8zNk5MM0RONFBsVF9yQWNscUMtSUV6U1k1LW96Si1VUjZzbzBnbmZyV0lsa2JzdA?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "MP",
+          "USAR",
+          "CRML",
+          "UUUU",
+          "SLI",
+          "LAC"
+        ],
+        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+      }
+    ],
+    "semiconductors": [
+      {
+        "title": "U.S. Export Control Bill Could Widen AI Gap With China by Two Months - \uc870\uc120\uc77c\ubcf4",
+        "source": "\uc870\uc120\uc77c\ubcf4",
+        "published": "Sun, 27 Dec 2026 15:41:12 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcTk0aVJ1OXVLRlRJQ0xiMVZjNnFFZXVfQTgzeERyM0VJb2thcE0yalVjV05KblJHcEJrQjI1Vk1kckRGM0I0djRMb1N3NjdDdXV3UHBIUHNKMkpZc19WYnh5ek5EUnNScW52eEUyOHNjR1VhVFBfeHFCckFmZjJ6a3ZOaTFPeVk4?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "AVGO",
+          "ASML"
+        ],
+        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
+      },
+      {
+        "title": "Trump says will not veto US chip export control bill - AFP.com",
+        "source": "AFP.com",
+        "published": "Fri, 25 Dec 2026 00:06:09 GMT",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWU5SU1BxSDFYYjhjWUlPOFRBUHhNeWJndjVVekdIZ2g1Z2NOVHJIeE8zby1GbFhEZ2Q1ODYzU1AzRjJmcTlxM0xPaHBkU1RHcGlNMnpsbEQ2Yk9kVi1rcUctSldwT2xvU1J5Z1J1Zi0tOVIyOHRlVTR4Ykh0dFNvWA?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "AVGO",
+          "ASML"
+        ],
+        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
+      },
+      {
+        "title": "US Semiconductor Export Control Act Slows China's AI Chase\u2026 US Lead Could Widen by 2.5 Months - BigGo Finance",
+        "source": "BigGo Finance",
+        "published": "Sat, 26 Dec 2026 04:25:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ZMDJkVm5JQXg4eHlQaGtTT01kcEtsUzVka3J1bmNpN195UF8yLWtzSW1uMUU3aFZ0dHJ0d2hTMzBFRl9LaFV1c2daLWRYTGFyN244ZTRmWE9CM0lwa2lvaGtqRnFDZ092R2NDOUtYSjB5ZU9CQmc?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "AVGO",
+          "ASML"
+        ],
+        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
+      },
+      {
+        "title": "Trump tells NBC he will sign chip export control legislation - Politico",
+        "source": "Politico",
+        "published": "Thu, 24 Dec 2026 21:13:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNkoyT0FEcFh2M2xRY0ktSjRKNnZlcHhlSGZfcGNtYU5OQU1EUW5BZTBENVU2bGNGcXJ6dEJQbGJ1d05xM0RwaHpoRzBpcmFBcDRrZG8yZ3BYQWZRR01OcUdSZ01HZ1NrbTIwbVhCYVhlRVdOaVpIUlVtdDNIVU9ySmNiS0hDdHh5Zmt5bzh4RGlYQ2pqOGtBdmNwRnZ1MzNuLXpSNmNSTS1KRkctbnFN?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "AVGO",
+          "ASML"
+        ],
+        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
+      },
+      {
+        "title": "Closing Loopholes: How the US Congress Is Expanding Chip Export Controls - orfonline.org",
+        "source": "orfonline.org",
+        "published": "Sat, 26 Dec 2026 13:51:31 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNFpNX0d1V0N1V2hxRDhZcXJ1TkhZZ2RTTmdWVEVQamlpMGhuVWk3MXlNT0dockZPS1R0ZHJWd3hqa2ZHd2J3U3daRi10Q3gzdlBFUlV3NmpTdERObE9WNkJwUTlpY29RcnFrZEpvTjhyd0ZoX2hrZ1dGVFFIcVpmUmZnV2s1cG13WmoyNFloM1JQUUR4bnVFWjEyV25lRXhrLW0tTWxlY2JMUQ?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "AVGO",
+          "ASML"
+        ],
+        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
+      }
+    ],
+    "tariffs_truce": [
+      {
+        "title": "Experts weigh economic impact of Trump\u2019s US-China trade truce - Fox News",
+        "source": "Fox News",
+        "published": "Sun, 27 Dec 2026 16:44:23 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UYnE2QkFVUUt0blMzX2V1clZxQVhYeS1Wd2FWQWd3cHVMeU52RTVscDBzSDVpdS1pZWJpVDVjeDdvcUZPUnRGU0JjTjRzVEF4UzRWV1dn?oc=5",
+        "severity": "amber",
+        "affected_tickers": [
+          "TSLA",
+          "AAPL",
+          "LMT",
+          "ZIM"
+        ],
+        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      },
+      {
+        "title": "U.S. and China extend trade truce for 6 months - NPR",
+        "source": "NPR",
+        "published": "Fri, 25 Dec 2026 09:46:55 GMT",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZzRHa2c0cnFxSWhxMFZrSUdpalhGT1FzYWpuV2lmM1czSmlyZUFNRDA1dnFkX0x3RGI0TUtuaXUtM1NwSXFHYWF2UXY3b1FKajc4am1kUHA1UXBnbHVhMC1zWXk0QlZMVjRSYzYzaWJ0Z0VDdUJGVUV0RDhIMnRUcE1sa3RKTW85YmRXcXk5U2dhcmV2?oc=5",
+        "severity": "amber",
+        "affected_tickers": [
+          "TSLA",
+          "AAPL",
+          "LMT",
+          "ZIM"
+        ],
+        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      },
+      {
+        "title": "China completes US trade probes as American farmers face uncertainty over 2027 exports - AgroLatam",
+        "source": "AgroLatam",
+        "published": "Sun, 27 Dec 2026 12:48:58 GMT",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVHNzc004eDQycktMRGppdG0yZGJhMllXd3M1WUVIal9zSndoWEpSRXcxMUhwdG8yOU1QdXc4WFdMb18xOVA4V0dYQUFtdHFoX0VWLWNtdkZkNVBuazhGSzNaNlFRcEdEUV9LcmF2aFZtY3l5cW5aM2N4TmRoSHJVYllDNWdfbWNoMEFMN08tMFB2VE5MNExUM3lQbEdLZGxSSFRlZkE0M0Vhd1hVYkExd0RhTHhXaDJGcXdod3JfSQ?oc=5",
+        "severity": "red",
+        "affected_tickers": [],
+        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
+      },
+      {
+        "title": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
+        "source": "AP News",
+        "published": "Thu, 24 Dec 2026 19:02:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5",
+        "severity": "amber",
+        "affected_tickers": [
+          "TSLA",
+          "AAPL",
+          "LMT",
+          "ZIM"
+        ],
+        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      },
+      {
+        "title": "China completes U.S. trade barrier probes, holds back findings - CNBC",
+        "source": "CNBC",
+        "published": "Sun, 27 Dec 2026 10:54:10 GMT",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPTUZIbm9xR3JXQVlsS3NHNko0MG5XYzFxWEVHZFJBRWVNOUJhWC0xNVVDVDhNcFYyemdXbHlEZDhsbkt1Y0RVQXBZbnlXdWhfWlFqbHdKNjdVbnNlU1Z4NEtGaFRNMmlLWHp3b2tyYk40WGFFYjJqQXhvM1VtNDA3RG9nbU9fNXYzbEdKZnVBS3g4Q1lKS25JUDdwcHPSAaIBQVVfeXFMTnl4LU1ORTJUQ3pEZ05CelhsZFZodldvUzRRMWxxZmhZZ0pkTW9pQ2xNTUJDMlJQT3JaeDU5UkN0MDdCMGFXQkV2VUZ0N2RBSHh5clhhZFF2Y3NtTEJnODhsRGhFcE5IcG9veVZZNHBmalRpZFoxZUstSkUyM0RpOGtaRDM3VTNYeDRmbndlejIyMnhyOEF5UjFuOVhaYk1ibFFn?oc=5",
+        "severity": "red",
+        "affected_tickers": [],
+        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
+      }
+    ]
+  },
+  "updated_at_pst": "Dec 27, 2026 \u00b7 09:36:27 AM PST"
 }
