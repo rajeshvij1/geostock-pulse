@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:21:07+00:00",
+  "updated_at": "2026-12-27T18:33:02+00:00",
   "alert_schedule": "05:00 PST",
   "lead_headline": {
     "status": "LIVE ALERT",
@@ -372,6 +372,20 @@
     ],
     "tariffs_truce": [
       {
+        "title": "Stocks Rise After U.S., China Extend Trade Truce - WSJ",
+        "source": "WSJ",
+        "published": "Sun, 27 Dec 2026 18:20:28 GMT",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNb1hweEVvbFZLOXE2TjBPbTlzV0dmanlDVUx6enROdzBGUUdsZWF1SnhkRHVvMmpGS2pWb1V1aW1zNnVlbXJLXzBJNjREWXF5MzBEQ1dld0pGNXdmY1JiU29ia2tULTBGNGV1QmpST0ZhazM4enJmTlJPSFljWUhpN0x1bFNPRDFORkY1dXBGN2dldXEydzFuLWhCbXFJT2FHTU5ncEhiUQ?oc=5",
+        "severity": "amber",
+        "affected_tickers": [
+          "TSLA",
+          "AAPL",
+          "LMT",
+          "ZIM"
+        ],
+        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      },
+      {
         "title": "Experts weigh economic impact of Trump\u2019s US-China trade truce - Fox News",
         "source": "Fox News",
         "published": "Sun, 27 Dec 2026 16:44:23 GMT",
@@ -384,15 +398,6 @@
           "ZIM"
         ],
         "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
-        "title": "The Morning Risk Report: U.S. and China Renew Trade Pause for Six Months - WSJ",
-        "source": "WSJ",
-        "published": "Sun, 27 Dec 2026 15:45:31 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVnFTdHRwSlprVjJJeDVXd0RoVVltRGdUdThIYUNIZ1ZrcExWTTZxa3E5SEdhelZlczVuRHdNbm85Z1dJNU1feVZtYmNXNUV1b2dsWFR3MDRWeGsxbENPTlhxNEp5QkZHZmR0THZLbEJwd0ZwV2haeUtOTEk4S0ZPMlRtQVpnUzZfNTBESjgtYWpYYVpCa2xzWEt2b2Y0ZWliNV83QmhSSDc5RHRlbmRpLUEwemZSb3RpOGNjcmxEZ1Q?oc=5",
-        "severity": "amber",
-        "affected_tickers": [],
-        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
       },
       {
         "title": "U.S. and China extend trade truce for 6 months - NPR",
@@ -433,5 +438,5 @@
       }
     ]
   },
-  "updated_at_pst": "Dec 27, 2026 \u00b7 10:21:07 AM PST"
+  "updated_at_pst": "Dec 27, 2026 \u00b7 10:33:02 AM PST"
 }
