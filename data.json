@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:12:51+00:00",
+  "updated_at": "2026-12-27T18:21:07+00:00",
   "alert_schedule": "05:00 PST",
   "lead_headline": {
     "status": "LIVE ALERT",
@@ -409,15 +409,6 @@
         "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
       },
       {
-        "title": "China completes US trade probes as American farmers face uncertainty over 2027 exports - AgroLatam",
-        "source": "AgroLatam",
-        "published": "Sun, 27 Dec 2026 12:48:58 GMT",
-        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVHNzc004eDQycktMRGppdG0yZGJhMllXd3M1WUVIal9zSndoWEpSRXcxMUhwdG8yOU1QdXc4WFdMb18xOVA4V0dYQUFtdHFoX0VWLWNtdkZkNVBuazhGSzNaNlFRcEdEUV9LcmF2aFZtY3l5cW5aM2N4TmRoSHJVYllDNWdfbWNoMEFMN08tMFB2VE5MNExUM3lQbEdLZGxSSFRlZkE0M0Vhd1hVYkExd0RhTHhXaDJGcXdod3JfSQ?oc=5",
-        "severity": "red",
-        "affected_tickers": [],
-        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
-      },
-      {
         "title": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
         "source": "AP News",
         "published": "Thu, 24 Dec 2026 19:02:00 GMT",
@@ -430,8 +421,17 @@
           "ZIM"
         ],
         "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      },
+      {
+        "title": "China completes US trade probes as American farmers face uncertainty over 2027 exports - AgroLatam",
+        "source": "AgroLatam",
+        "published": "Sun, 27 Dec 2026 12:48:58 GMT",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVHNzc004eDQycktMRGppdG0yZGJhMllXd3M1WUVIal9zSndoWEpSRXcxMUhwdG8yOU1QdXc4WFdMb18xOVA4V0dYQUFtdHFoX0VWLWNtdkZkNVBuazhGSzNaNlFRcEdEUV9LcmF2aFZtY3l5cW5aM2N4TmRoSHJVYllDNWdfbWNoMEFMN08tMFB2VE5MNExUM3lQbEdLZGxSSFRlZkE0M0Vhd1hVYkExd0RhTHhXaDJGcXdod3JfSQ?oc=5",
+        "severity": "red",
+        "affected_tickers": [],
+        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
       }
     ]
   },
-  "updated_at_pst": "Dec 27, 2026 \u00b7 10:12:51 AM PST"
+  "updated_at_pst": "Dec 27, 2026 \u00b7 10:21:07 AM PST"
 }
