@@ -3,6 +3,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import yfinance as yf
 
 FEEDS = {
@@ -127,7 +128,10 @@ if all_events:
             "stock_impact": top["stock_impact"],
         }
 
-data["updated_at"] = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+now_utc = datetime.now(timezone.utc)
+now_pt = now_utc.astimezone(ZoneInfo("America/Los_Angeles"))
+data["updated_at"] = now_utc.isoformat(timespec="seconds")
+data["updated_at_pst"] = now_pt.strftime("%b %d, %Y · %I:%M:%S %p %Z")
 
 with open("data.json", "w") as f:
     json.dump(data, f, indent=2)
