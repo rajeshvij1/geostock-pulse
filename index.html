@@ -3,739 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoStock Pulse — Geopolitical Supply-Chain &amp; Market Impact Analyzer</title>
+  <title>GeoStock Pulse — Event-First Dashboard</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2310b981'/></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            base: '#0b0f17',
-            card: '#111827',
-            cardHover: '#161f32',
-            borderSubtle: 'rgba(148, 163, 184, 0.14)',
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
         },
       },
     };
   </script>
   <style>
-    body {
-      background-color: #0b0f17;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 42%),
-        radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.05) 0px, transparent 40%),
-        radial-gradient(at 50% 100%, rgba(56, 189, 248, 0.04) 0px, transparent 48%);
-      color: #E2E8F0;
-      min-height: 100vh;
-    }
-    .panel {
-      background: #111827;
-      border: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    .panel-glass {
-      background: rgba(17, 24, 39, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    .bar-fill {
-      transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0b0f17; }
-    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-    .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+    body { background: #0b0f17; color: #e2e8f0; min-height: 100vh; }
+    .panel { background: #111827; border: 1px solid rgba(148, 163, 184, 0.14); }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="font-sans antialiased">
 
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- TIER 1: STICKY HEADER -->
-  <header class="sticky top-0 z-40 panel-glass">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-sky-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-            </svg>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#111827]/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-sm">G</div>
+        <div>
+          <h1 class="text-base font-bold text-white leading-tight">GeoStock <span class="text-emerald-400">Pulse</span></h1>
+          <div class="text-[11px] font-mono text-slate-400">
+            Last Refreshed: <span id="last-refreshed">Loading...</span>
           </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
-              GeoStock <span class="text-emerald-400">Pulse</span>
-            </h1>
-            <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
-              <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 live-dot"></span>
-              <span>Last Refreshed: <span id="last-refreshed">Loading...</span></span>
-              <span class="hidden sm:inline text-slate-600">|</span>
-              <span class="hidden sm:inline text-slate-400">Auto-Sync: 5m Cron</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <button id="morning-brief-btn" onclick="toggleMorningBriefMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer bg-slate-900/90 border-slate-700 text-slate-300 hover:border-amber-500/50 hover:text-amber-200">
-            <span id="morning-brief-label">Morning Brief Mode</span>
-          </button>
-
-          <button onclick="copyWatchlistTickers()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 transition cursor-pointer">
-            Copy Watchlist Tickers
-          </button>
-
-          <button onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 transition cursor-pointer">
-            Export CSV
-          </button>
-
-          <button onclick="syncFromDataJson(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
-            Refresh Now
-          </button>
         </div>
       </div>
 
-      <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto pb-1" id="scenario-pills"></div>
+      <button onclick="syncFromDataJson()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
+        Refresh Now
+      </button>
     </div>
+
+    <!-- EVENT TABS ON TOP -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 flex items-center gap-2 overflow-x-auto" id="event-tabs"></div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-4">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
 
-    <!-- LIVE GEOPOLITICAL WIRE (TOP, SELECTABLE) -->
-    <section class="panel rounded-2xl p-4 sm:p-5 animate-fade-in">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+    <!-- 1. WIRES FOR ACTIVE TAB -->
+    <section class="panel rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
         <div>
           <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
-            <span>Live Geopolitical Wire</span>
+            <span id="active-tab-title">Event Wire</span>
             <span id="wire-count" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0</span>
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Click any event card to inspect its impact and filter the matrix below.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="clear-wire-btn" onclick="clearWireFilter()" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-mono bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 transition cursor-pointer">
-            Clear Event Filter
-          </button>
-          <button id="wire-toggle-btn" onclick="toggleWire()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition cursor-pointer">
-            Hide Wire
-          </button>
+          <p class="text-xs text-slate-400 mt-0.5">Select any wire card below to inspect its impact and affected tickers.</p>
         </div>
       </div>
-      <div id="live-news-wire" class="mt-3.5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        <div class="text-xs text-slate-500 font-mono col-span-full py-4">Waiting for live headlines from data.json...</div>
-      </div>
+
+      <div id="wire-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- SELECTED EVENT / LIVE ALERT BANNER (HIGH CONTRAST) -->
-    <section id="lead-banner" class="hidden panel rounded-2xl p-4 border-l-4 border-l-rose-500 bg-slate-900 animate-fade-in">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div>
-          <div class="flex items-center gap-2 mb-1">
-            <span id="lead-status" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/40">LIVE ALERT</span>
-            <span id="lead-source" class="text-[11px] font-mono text-slate-300"></span>
+    <!-- 2. SELECTED EVENT IMPACT PANEL -->
+    <section id="impact-panel" class="panel rounded-2xl p-5 border-l-4 border-l-rose-500 bg-slate-900/95">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-2 max-w-4xl">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="impact-severity" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/40">LIVE ALERT</span>
+            <span id="impact-source" class="text-xs font-mono text-slate-400"></span>
+            <span id="impact-date" class="text-xs font-mono text-slate-500"></span>
           </div>
-          <a id="lead-headline-title" href="#" target="_blank" rel="noopener" style="color:#f8fafc" class="text-sm sm:text-base font-semibold hover:text-emerald-300 transition"></a>
-          <p id="lead-impact" class="text-xs text-slate-200 mt-1"></p>
+          <h3 id="impact-title" class="text-base sm:text-lg font-semibold text-white leading-snug">Select a wire event above</h3>
+          <p id="impact-summary" class="text-sm text-slate-200 leading-relaxed"></p>
         </div>
-        <div id="lead-tickers" class="flex flex-wrap gap-1.5 shrink-0"></div>
+
+        <div class="shrink-0 flex flex-col items-start lg:items-end gap-2.5">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Affected Tickers</div>
+          <div id="impact-tickers" class="flex flex-wrap lg:justify-end gap-1.5"></div>
+          <a id="impact-link" href="#" target="_blank" rel="noopener" class="hidden text-xs font-mono text-sky-300 hover:text-sky-200 underline mt-1">
+            Read Source Article ↗
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- TOP KPI STRIP -->
-    <section id="kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 animate-fade-in"></section>
-
-    <!-- TIER 2: CAUSE -> EFFECT VISUALIZER -->
-    <section class="panel rounded-2xl p-4 animate-fade-in">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Cause &rarr; Effect Supply-Chain Flow</span>
-          <span id="active-chokepoint-badge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/40"></span>
-        </div>
-        <button id="clear-chokepoint-btn" onclick="clearChokepointHighlight()" class="hidden text-[11px] font-mono text-slate-400 hover:text-white underline cursor-pointer">
-          Clear Chokepoint Filter
-        </button>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch" id="cause-effect-flow"></div>
-    </section>
-
-    <!-- TIER 3: IMPACT MATRIX -->
-    <section class="panel rounded-2xl p-4 sm:p-5 animate-fade-in">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5 mb-3.5">
+    <!-- 3. IMPACT MATRIX (AUTO-FILTERED BY SELECTED EVENT) -->
+    <section class="panel rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h2 class="text-base sm:text-lg font-semibold text-white flex items-center gap-2 flex-wrap">
-            <span id="matrix-title">Geopolitical Risk Monitor</span>
+          <h2 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+            <span>Stock Impact Matrix</span>
             <span id="matrix-count" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0</span>
-            <span id="matrix-event-pill" class="hidden text-[11px] font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/40"></span>
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Click any row to inspect transmission channels, catalysts, and verified price notes.</p>
+          <p id="matrix-subtitle" class="text-xs text-slate-400 mt-0.5">Showing tickers tied to the selected event.</p>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-wrap">
-          <div class="inline-flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 self-start" id="timeframe-toggle">
-            <button onclick="setTimeframe('5d')" data-tf="5d" class="tf-btn px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition cursor-pointer">5D</button>
-            <button onclick="setTimeframe('15d')" data-tf="15d" class="tf-btn px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition cursor-pointer">15D</button>
-            <button onclick="setTimeframe('1m')" data-tf="1m" class="tf-btn px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition cursor-pointer">1M</button>
-          </div>
-
-          <div class="relative w-full sm:w-52">
-            <input id="stock-search" type="text" placeholder="Search ticker or company..." oninput="handleSearch(this.value)" class="w-full px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 focus:border-emerald-500/60 focus:outline-none text-xs text-slate-200 placeholder-slate-500 transition" />
-          </div>
+        <div class="flex items-center gap-2">
+          <button id="toggle-all-btn" onclick="toggleShowAllTickers()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 transition cursor-pointer">
+            Show All Tickers
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-3 mb-2 border-b border-slate-800/80" id="bucket-filters"></div>
-
-      <div class="hidden md:grid md:grid-cols-12 gap-2 px-4 py-2 bg-slate-950/70 rounded-t-lg text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800/70">
-        <div class="col-span-2">Ticker / Name</div>
-        <div class="col-span-2">Risk Bucket</div>
-        <button onclick="sortByCol('5d')" class="col-span-1 text-right hover:text-white transition cursor-pointer" id="hdr-5d">5D %</button>
-        <button onclick="sortByCol('15d')" class="col-span-1 text-right hover:text-white transition cursor-pointer" id="hdr-15d">15D %</button>
-        <button onclick="sortByCol('1m')" class="col-span-1 text-right hover:text-white transition cursor-pointer" id="hdr-1m">1M %</button>
-        <div class="col-span-2 text-center" id="hdr-spark">Sparkline (5D)</div>
-        <div class="col-span-2">Trend / Divergence</div>
-        <div class="col-span-1 text-right">Info</div>
+      <div class="hidden md:grid md:grid-cols-12 gap-2 px-4 py-2 bg-slate-950/70 rounded-t-lg text-[11px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-800">
+        <div class="col-span-3">Ticker / Status</div>
+        <div class="col-span-2 text-right">Last Price</div>
+        <div class="col-span-1 text-right">5D %</div>
+        <div class="col-span-1 text-right">15D %</div>
+        <div class="col-span-1 text-right">1M %</div>
+        <div class="col-span-2 text-center">Sparkline (5D)</div>
+        <div class="col-span-2">Signal / Note</div>
       </div>
 
-      <div id="stock-matrix-body" class="divide-y divide-slate-800/60"></div>
+      <div id="matrix-body" class="divide-y divide-slate-800/70"></div>
     </section>
 
-    <!-- CATALYST WATCHLIST TIMELINE -->
-    <section class="panel rounded-2xl p-4 sm:p-5 animate-fade-in">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-semibold text-white">Catalyst Watchlist Timeline</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Upcoming binary policy deadlines, tariff hearings, and enforcement dates.</p>
-        </div>
-        <div class="inline-flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 self-start sm:self-auto">
-          <button onclick="setCatalystFilter('all')" id="cat-btn-all" class="px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">All</button>
-          <button onclick="setCatalystFilter('critical')" id="cat-btn-critical" class="px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Critical</button>
-        </div>
-      </div>
-      <div id="catalyst-timeline" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3"></div>
-    </section>
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-800/60 mt-4">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
-      <p id="footer-disclaimer">
-        <strong class="text-slate-400">Disclaimer:</strong> Informational geopolitical and supply-chain analysis only. Verify exact quotes with your broker before trading. Not investment advice.
-      </p>
-      <p class="font-mono text-[11px] shrink-0">GeoStock Pulse · Auto-Sync UI</p>
-    </div>
-  </footer>
-
   <script>
-    const BASE_CATALYSTS = [
-      { targetDate: '2026-12-30', date: 'Dec 23–30, 2026', title: 'White House ECMA Decision', desc: '10-day signature vs. veto window on the Export Controls Modernization Act of 2026.', status: 'ACTIVE WINDOW', critical: true },
-      { targetDate: '2027-01-05', date: 'Jan 5, 2027', title: 'USTR Sec. 301 Comments Due', desc: 'Written filings due on the 14-partner transshipment tariff investigation.', status: 'UPCOMING', critical: false },
-      { targetDate: '2027-01-10', date: 'Jan 9–10, 2027', title: 'Trade Truce Cliff Expiration', desc: 'Suspensions lapse for China Announcement 61 rare earths, 178 tariff exclusions, and BIS 50% rule.', status: 'CRITICAL CLIFF', critical: true },
-      { targetDate: '2027-01-25', date: 'Jan 25, 2027', title: 'Section 301 Public Hearings', desc: 'Hearings impacting China+1 hubs (Vietnam, Mexico, Thailand, Malaysia).', status: 'SCHEDULED', critical: false },
-      { targetDate: '2027-02-09', date: 'Feb 9, 2027', title: 'U.S. Drone Component Ban', desc: 'Federal restrictions on foreign-made drone flight controllers and comms modules take effect.', status: 'ENFORCEMENT', critical: true },
-    ];
-
-    const SCENARIOS = [
-      {
-        id: 'portfolio',
-        mode: 'portfolio',
-        shortLabel: 'My Portfolio & Watchlist',
-        title: 'Geopolitical Risk Monitor',
-        statusBadge: 'ACTIVE RULE',
-        riskLevel: 'ELEVATED',
-        catalystDate: '2027-01-10',
-        catalystSub: 'Jan 10 Truce Cliff',
-        summary: 'Tracks core AI-chip, rare-earth, China-exposed, and hedge holdings against breaking export-control, quota, and tariff developments.',
-        alertNote: 'Live headlines ingested automatically from Google News RSS via GitHub Actions and mapped to exposed tickers.',
-        chokepoints: [
-          { id: 'ai_chips', label: 'AI Chips & Export Controls', pct: 91, color: 'bg-rose-500', tickers: ['NVDA', 'AMD', 'AVGO', 'ASML', 'VOO', 'SPY'] },
-          { id: 'rare_earths', label: 'Rare Earths & Quota Enforcement', pct: 94, color: 'bg-amber-500', tickers: ['MP', 'USAR', 'CRML', 'UUUU', 'TSLA', 'AAPL'] },
-          { id: 'energy_hedge', label: 'Oil, Safe-Haven & Cyber', pct: 76, color: 'bg-sky-500', tickers: ['UCO', 'APA', 'GLD', 'HACK', 'BE', 'VXUS'] },
-        ],
-        stocks: [
-          { ticker: 'NVDA', company: 'Nvidia Corp.', bucket: 'red', perf5d: 13.2, perf15d: -13.9, perf1m: -18.2, spark5d: [119.2, 124.5, 131.0, 141.4, 134.9], trendPill: 'Bouncing Off Lows', channel: 'Direct ECMA export-control target; overseas cloud diversion audits.', catalyst: 'Dec 30 ECMA Decision' },
-          { ticker: 'TSLA', company: 'Tesla, Inc.', bucket: 'red', perf5d: 7.1, perf15d: -7.6, perf1m: 1.7, spark5d: [366.2, 372.0, 381.5, 388.2, 392.2], trendPill: 'Price ↑ / Policy Risk ↑', channel: 'Giga Shanghai exports & LFP/magnet supply risk.', catalyst: 'Jan 10 Truce Cliff' },
-          { ticker: 'AAPL', company: 'Apple Inc.', bucket: 'red', perf5d: 1.1, perf15d: -2.4, perf1m: 3.4, spark5d: [94, 94.5, 95, 94.8, 95.1], trendPill: 'Price ↑ / Policy Risk ↑', channel: 'China assembly & Section 301 transshipment tariffs.', catalyst: 'Jan 5 USTR Comments' },
-          { ticker: 'MP', company: 'MP Materials', bucket: 'amber', perf5d: 14.2, perf15d: 16.8, perf1m: 19.6, spark5d: [15.2, 16.0, 16.8, 17.2, 17.4], trendPill: 'Policy Rebound', channel: 'Domestic U.S. rare-earth miner/separator beneficiary.', catalyst: 'MIIT Enforcement / Jan 10 Cliff' },
-          { ticker: 'USAR', company: 'USA Rare Earth', bucket: 'amber', perf5d: 0.0, perf15d: 0.0, perf1m: 0.0, spark5d: [10, 10, 10, 10, 10], trendPill: 'Watchlist', channel: 'Ex-China magnet & heavy rare-earth supply chain.', catalyst: 'MIIT Quota Crackdown' },
-          { ticker: 'CRML', company: 'Critical Metals Corp.', bucket: 'amber', perf5d: 0.0, perf15d: 0.0, perf1m: 0.0, spark5d: [8, 8, 8, 8, 8], trendPill: 'Watchlist', channel: 'Critical minerals developer exposed to EU/US supply mandates.', catalyst: 'Jan 10 Truce Cliff' },
-          { ticker: 'UUUU', company: 'Energy Fuels Inc.', bucket: 'amber', perf5d: 0.0, perf15d: 0.0, perf1m: 0.0, spark5d: [6, 6, 6, 6, 6], trendPill: 'Watchlist', channel: 'Uranium + rare-earth processing in Utah.', catalyst: 'MIIT Quota Crackdown' },
-          { ticker: 'AMD', company: 'Advanced Micro Devices', bucket: 'red', perf5d: 0.0, perf15d: 0.0, perf1m: 0.0, spark5d: [120, 121, 120, 122, 121], trendPill: 'Policy Watch', channel: 'AI accelerator export-control exposure.', catalyst: 'Dec 30 ECMA Decision' },
-          { ticker: 'AVGO', company: 'Broadcom Inc.', bucket: 'amber', perf5d: 0.0, perf15d: 0.0, perf1m: 0.0, spark5d: [220, 222, 221, 224, 225], trendPill: 'Policy Watch', channel: 'Custom AI silicon & China networking exposure.', catalyst: 'Dec 30 ECMA Decision' },
-          { ticker: 'ASML', company: 'ASML Holding', bucket: 'red', perf5d: 0.0, perf15d: 0.0, perf1m: 0.0, spark5d: [710, 705, 700, 695, 698], trendPill: 'Allied Friction', channel: 'Lithography export controls & EU alignment.', catalyst: 'EU / US Control Alignment' },
-          { ticker: 'GLD', company: 'SPDR Gold Shares', bucket: 'secondary', perf5d: 1.6, perf15d: 3.1, perf1m: 5.3, spark5d: [92, 93, 93.8, 94.5, 95.2], trendPill: 'Safe-Haven Bid', channel: 'Safe-haven hedge during trade-war escalation.', catalyst: 'Trade-War Headlines' },
-          { ticker: 'VOO', company: 'Vanguard S&P 500 ETF', bucket: 'secondary', perf5d: -0.4, perf15d: -1.1, perf1m: 2.1, spark5d: [96, 96.2, 95.9, 95.8, 95.6], trendPill: 'Choppy / Range', channel: 'Broad S&P 500 index exposure.', catalyst: 'Macro / Tariff News' },
-          { ticker: 'VXUS', company: 'Vanguard Total Intl ETF', bucket: 'secondary', perf5d: -1.3, perf15d: -2.8, perf1m: 0.4, spark5d: [97, 96.6, 96.2, 96, 95.7], trendPill: 'Pullback / Squeeze', channel: 'Non-U.S. tariff and FX spillover.', catalyst: 'Jan 25 Sec. 301 Hearings' },
-        ],
-      },
-    ];
-
     const state = {
-      scenarioId: 'portfolio',
-      timeframe: '5d',
-      bucket: 'all',
-      search: '',
-      sortCol: '5d',
-      sortDir: 'desc',
-      chokepointId: null,
-      catalystFilter: 'all',
-      morningBrief: false,
-      expandedTicker: null,
-      wireOpen: true,
-      wireItems: [],
-      selectedWireIndex: 0,
-      filterByWire: false,
+      groupedWires: {},
+      activeTab: '',
+      selectedIndex: 0,
+      tickersMap: new Map(),
+      showAllTickers: false,
     };
 
-    function daysUntil(isoDate) {
-      const target = new Date(isoDate + 'T00:00:00');
-      const now = new Date();
-      now.setHours(0, 0, 0, 0);
-      return Math.ceil((target - now) / 86400000);
+    function prettyTabName(key) {
+      return key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    function showToast(msg) {
-      const wrap = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = 'px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-100 shadow-xl animate-fade-in';
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
-    }
-
-    function currentScenario() {
-      return SCENARIOS.find(s => s.id === state.scenarioId) || SCENARIOS[0];
+    function fmtPct(v) {
+      if (typeof v !== 'number' || isNaN(v)) return '<span class="text-slate-500">—</span>';
+      const cls = v > 0 ? 'text-emerald-400' : v < 0 ? 'text-rose-400' : 'text-slate-400';
+      return `<span class="font-mono ${cls}">${v > 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
     }
 
     function renderSparkline(values, positive) {
-      if (!Array.isArray(values) || values.length < 2) return '<span class="text-slate-600 text-[10px]">—</span>';
+      if (!Array.isArray(values) || values.length < 2) return '<span class="text-slate-600 text-[10px]">No quote</span>';
       const w = 88, h = 24, pad = 2;
-      const min = Math.min(...values);
-      const max = Math.max(...values);
+      const min = Math.min(...values), max = Math.max(...values);
       const span = max - min || 1;
       const pts = values.map((v, i) => {
         const x = pad + (i / (values.length - 1)) * (w - pad * 2);
         const y = h - pad - ((v - min) / span) * (h - pad * 2);
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(' ');
-      const stroke = positive ? '#34d399' : '#fb7185';
-      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="mx-auto overflow-visible"><polyline fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="mx-auto"><polyline fill="none" stroke="${positive ? '#34d399' : '#fb7185'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
     }
 
-    function fmtPct(v) {
-      if (typeof v !== 'number' || isNaN(v)) return '<span class="text-slate-500">—</span>';
-      const cls = v > 0 ? 'text-emerald-400' : v < 0 ? 'text-rose-400' : 'text-slate-400';
-      const arrow = v > 0 ? '▲ ' : v < 0 ? '▼ ' : '';
-      return `<span class="font-mono ${cls}">${arrow}${v > 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
-    }
-
-    function renderScenarioPills() {
-      document.getElementById('scenario-pills').innerHTML = SCENARIOS.map(s => {
-        const active = s.id === state.scenarioId;
-        return `<button onclick="state.scenarioId='${s.id}'; renderDashboard();" class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap border transition cursor-pointer ${active ? 'bg-emerald-500/15 border-emerald-500/60 text-emerald-300' : 'bg-slate-900/70 border-slate-700/80 text-slate-300 hover:border-slate-500'}">${s.shortLabel}</button>`;
-      }).join('');
-    }
-
-    function renderKPIs(sc) {
-      const days = daysUntil(sc.catalystDate);
-      const dayLabel = days > 0 ? `${days}d` : days === 0 ? 'TODAY' : 'PAST';
-      const movers = [...sc.stocks].sort((a, b) => Math.abs(b.perf5d) - Math.abs(a.perf5d));
-      const topMover = movers[0];
-      const worst = [...sc.stocks].sort((a, b) => a.perf1m - b.perf1m)[0];
-
-      document.getElementById('kpi-strip').innerHTML = `
-        <div class="panel rounded-2xl p-4">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Active Scenario Risk</div>
-          <div class="flex items-center gap-2">
-            <span class="text-lg font-bold text-white">${sc.riskLevel}</span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40">${sc.statusBadge}</span>
-          </div>
-        </div>
-        <div class="panel rounded-2xl p-4">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Next Binary Catalyst</div>
-          <div class="flex items-baseline gap-2">
-            <span class="text-lg font-bold font-mono text-amber-300">${dayLabel}</span>
-            <span class="text-xs text-slate-400 truncate">${sc.catalystSub}</span>
-          </div>
-        </div>
-        <div class="panel rounded-2xl p-4">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Top Mover (5D)</div>
-          <div class="flex items-baseline justify-between gap-2">
-            <span class="text-lg font-bold font-mono text-white">${topMover ? topMover.ticker : '—'}</span>
-            <span class="text-xs">${topMover ? fmtPct(topMover.perf5d) : ''}</span>
-          </div>
-        </div>
-        <div class="panel rounded-2xl p-4">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Weakest (1M)</div>
-          <div class="flex items-baseline justify-between gap-2">
-            <span class="text-lg font-bold font-mono text-white">${worst ? worst.ticker : '—'}</span>
-            <span class="text-xs">${worst ? fmtPct(worst.perf1m) : ''}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderCauseEffect(sc) {
-      const cpHtml = sc.chokepoints.map(cp => {
-        const selected = state.chokepointId === cp.id;
+    function renderTabs() {
+      const tabs = Object.keys(state.groupedWires);
+      document.getElementById('event-tabs').innerHTML = tabs.map(key => {
+        const active = key === state.activeTab;
+        const count = (state.groupedWires[key] || []).length;
         return `
-          <button onclick="toggleChokepoint('${cp.id}')" class="w-full text-left p-2.5 rounded-xl border transition cursor-pointer ${selected ? 'bg-sky-500/10 border-sky-500/50' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'}">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="font-medium text-slate-200">${cp.label}</span>
-              <span class="font-mono text-slate-300">${cp.pct}%</span>
-            </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full ${cp.color} bar-fill" style="width:${cp.pct}%"></div>
-            </div>
-            <div class="text-[10px] font-mono text-slate-400 mt-1.5">Exposes: ${cp.tickers.join(', ')}</div>
+          <button onclick="selectTab('${key}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition cursor-pointer ${
+            active
+              ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+              : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+          }">
+            ${prettyTabName(key)} <span class="font-mono text-[10px] opacity-75 ml-1">${count}</span>
           </button>
         `;
       }).join('');
-
-      const activeEvent = state.wireItems?.[state.selectedWireIndex];
-      const summaryText = activeEvent?.stock_impact || sc.alertNote;
-
-      document.getElementById('cause-effect-flow').innerHTML = `
-        <div class="lg:col-span-4 rounded-xl bg-slate-900/60 border border-slate-800 p-3.5">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">1. Policy Trigger</div>
-          <div class="text-sm font-semibold text-white mb-1">${activeEvent ? activeEvent.title : sc.title}</div>
-          <p class="text-xs text-slate-400 leading-relaxed">${sc.summary}</p>
-        </div>
-        <div class="lg:col-span-5 rounded-xl bg-slate-900/60 border border-slate-800 p-3.5 space-y-2">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">2. Retaliation Chokepoints (Click to Filter)</div>
-          ${cpHtml}
-        </div>
-        <div class="lg:col-span-3 rounded-xl bg-slate-900/60 border border-slate-800 p-3.5">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">3. Alert Summary</div>
-          <p class="text-xs text-slate-200 leading-relaxed">${summaryText}</p>
-        </div>
-      `;
-
-      const badge = document.getElementById('active-chokepoint-badge');
-      const clearBtn = document.getElementById('clear-chokepoint-btn');
-      if (state.chokepointId) {
-        const active = sc.chokepoints.find(c => c.id === state.chokepointId);
-        badge.textContent = active ? active.label : '';
-        badge.classList.remove('hidden');
-        clearBtn.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-        clearBtn.classList.add('hidden');
-      }
     }
 
-    function renderBucketFilters() {
-      const defs = [
-        { id: 'all', label: 'All Stocks' },
-        { id: 'red', label: 'Direct Target' },
-        { id: 'amber', label: 'Beneficiary / Watch' },
-        { id: 'secondary', label: 'Broad / Hedge' },
-      ];
-      document.getElementById('bucket-filters').innerHTML = defs.map(d => {
-        const active = state.bucket === d.id;
-        return `<button onclick="state.bucket='${d.id}'; renderDashboard();" class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap border transition cursor-pointer ${active ? 'bg-slate-800 border-slate-600 text-white' : 'bg-transparent border-slate-800 text-slate-400 hover:text-slate-200'}">${d.label}</button>`;
-      }).join('');
-    }
+    function renderWires() {
+      const items = state.groupedWires[state.activeTab] || [];
+      document.getElementById('active-tab-title').textContent = prettyTabName(state.activeTab || 'Events');
+      document.getElementById('wire-count').textContent = String(items.length);
 
-    function renderMatrix(sc) {
-      let rows = [...sc.stocks];
-
-      const activeEvent = state.wireItems?.[state.selectedWireIndex];
-      const eventPill = document.getElementById('matrix-event-pill');
-      const clearWireBtn = document.getElementById('clear-wire-btn');
-
-      if (state.filterByWire && activeEvent?.affected_tickers?.length) {
-        const affected = new Set(activeEvent.affected_tickers);
-        rows = rows.filter(r => affected.has(r.ticker));
-        eventPill.textContent = `Event: ${activeEvent.category || 'Wire'}`;
-        eventPill.classList.remove('hidden');
-        clearWireBtn.classList.remove('hidden');
-      } else {
-        eventPill.classList.add('hidden');
-        clearWireBtn.classList.add('hidden');
-      }
-
-      if (state.chokepointId) {
-        const cp = sc.chokepoints.find(c => c.id === state.chokepointId);
-        if (cp) rows = rows.filter(r => cp.tickers.includes(r.ticker));
-      }
-      if (state.bucket !== 'all') rows = rows.filter(r => r.bucket === state.bucket);
-      if (state.search) {
-        const q = state.search.toLowerCase();
-        rows = rows.filter(r => r.ticker.toLowerCase().includes(q) || r.company.toLowerCase().includes(q));
-      }
-      if (state.morningBrief) rows = rows.filter(r => r.bucket === 'red' || Math.abs(r.perf5d) >= 5);
-
-      const key = state.sortCol === '15d' ? 'perf15d' : state.sortCol === '1m' ? 'perf1m' : 'perf5d';
-      rows.sort((a, b) => state.sortDir === 'desc' ? (b[key] - a[key]) : (a[key] - b[key]));
-
-      document.getElementById('matrix-count').textContent = String(rows.length);
-      document.getElementById('matrix-title').textContent = sc.title;
-      document.getElementById('hdr-spark').textContent = `Sparkline (${state.timeframe.toUpperCase()})`;
-
-      document.querySelectorAll('.tf-btn').forEach(btn => {
-        const active = btn.dataset.tf === state.timeframe;
-        btn.className = `tf-btn px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition cursor-pointer ${active ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'}`;
-      });
-
-      const body = document.getElementById('stock-matrix-body');
-      if (!rows.length) {
-        body.innerHTML = `<div class="py-8 text-center text-xs text-slate-500">No tickers match your current filter.</div>`;
-        return;
-      }
-
-      body.innerHTML = rows.map(r => {
-        const badgeCls = r.bucket === 'red'
-          ? 'bg-rose-500/15 text-rose-300 border-rose-500/40'
-          : r.bucket === 'amber'
-            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-            : 'bg-sky-500/15 text-sky-300 border-sky-500/40';
-        const badgeLabel = r.bucket === 'red' ? 'Direct Target' : r.bucket === 'amber' ? 'Beneficiary / Watch' : 'Broad / Hedge';
-        const spark = state.timeframe === '5d' ? r.spark5d : state.timeframe === '15d' ? (r.spark15d || r.spark5d) : (r.spark1m || r.spark5d);
-        const valForSpark = state.timeframe === '5d' ? r.perf5d : state.timeframe === '15d' ? r.perf15d : r.perf1m;
-        const expanded = state.expandedTicker === r.ticker;
-        const priceNote = r.price ? `$${Number(r.price).toFixed(2)}${r.verified_anchor ? ` (${r.verified_anchor})` : ''}` : 'Live sync';
-
-        return `
-          <div class="px-4 py-3 hover:bg-slate-900/60 transition">
-            <button onclick="toggleExpand('${r.ticker}')" class="w-full grid grid-cols-2 md:grid-cols-12 gap-2 items-center text-left cursor-pointer">
-              <div class="col-span-2">
-                <div class="font-mono font-semibold text-white text-sm">${r.ticker}</div>
-                <div class="text-[11px] text-slate-400 truncate">${r.company}</div>
-              </div>
-              <div class="col-span-2">
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded border ${badgeCls}">${badgeLabel}</span>
-              </div>
-              <div class="md:col-span-1 text-right text-xs">${fmtPct(r.perf5d)}</div>
-              <div class="md:col-span-1 text-right text-xs">${fmtPct(r.perf15d)}</div>
-              <div class="md:col-span-1 text-right text-xs">${fmtPct(r.perf1m)}</div>
-              <div class="hidden md:block md:col-span-2">${renderSparkline(spark, valForSpark >= 0)}</div>
-              <div class="hidden md:block md:col-span-2">
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">${r.trendPill || 'Monitor'}</span>
-              </div>
-              <div class="hidden md:block md:col-span-1 text-right text-xs text-slate-400">${expanded ? '▲' : '▼'}</div>
-            </button>
-            ${expanded ? `
-              <div class="mt-3 pt-3 border-t border-slate-800/80 text-xs text-slate-300 grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div><span class="text-slate-500 font-mono">CHANNEL:</span> ${r.channel}</div>
-                <div><span class="text-slate-500 font-mono">CATALYST:</span> ${r.catalyst}</div>
-                <div class="md:text-right font-mono text-slate-400">LAST: ${priceNote}</div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderCatalysts() {
-      const wrap = document.getElementById('catalyst-timeline');
-      const items = state.catalystFilter === 'critical'
-        ? BASE_CATALYSTS.filter(c => c.critical)
-        : BASE_CATALYSTS;
-
-      document.getElementById('cat-btn-all').className = `px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${state.catalystFilter === 'all' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'}`;
-      document.getElementById('cat-btn-critical').className = `px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${state.catalystFilter === 'critical' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'}`;
-
-      wrap.innerHTML = items.map(c => {
-        const d = daysUntil(c.targetDate);
-        const eta = d > 0 ? `${d}d left` : d === 0 ? 'Today' : 'Passed';
-        return `
-          <div class="rounded-xl bg-slate-900/70 border ${c.critical ? 'border-rose-500/30' : 'border-slate-800'} p-3.5">
-            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
-              <span>${c.date}</span>
-              <span class="${c.critical ? 'text-rose-300' : 'text-slate-400'}">${eta}</span>
-            </div>
-            <div class="text-xs font-semibold text-white mb-1">${c.title}</div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">${c.desc}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateBannerFromItem(item, isLead = false) {
-      if (!item || !item.title) return;
-      const banner = document.getElementById('lead-banner');
-      banner.classList.remove('hidden');
-      document.getElementById('lead-status').textContent = isLead ? (item.status || 'LIVE ALERT') : 'SELECTED EVENT';
-      document.getElementById('lead-source').textContent = item.source || '';
-      const link = document.getElementById('lead-headline-title');
-      link.textContent = item.title;
-      link.href = item.url || '#';
-      link.style.color = '#f8fafc';
-      document.getElementById('lead-impact').textContent = item.stock_impact || '';
-      document.getElementById('lead-tickers').innerHTML = (item.affected_tickers || []).map(t =>
-        `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 text-emerald-300 border border-slate-700">${t}</span>`
-      ).join('');
-    }
-
-    function selectWireEvent(idx, enableFilter = true) {
-      if (!Array.isArray(state.wireItems) || !state.wireItems[idx]) return;
-      state.selectedWireIndex = idx;
-      state.filterByWire = enableFilter;
-      updateBannerFromItem(state.wireItems[idx], false);
-      renderLiveNews();
-      renderDashboard();
-    }
-
-    function clearWireFilter() {
-      state.filterByWire = false;
-      renderDashboard();
-    }
-
-    function renderLiveNews(newsEvents) {
-      if (newsEvents) {
-        state.wireItems = Object.entries(newsEvents || {}).flatMap(([cat, arr]) =>
-          (arr || []).map(item => ({ ...item, category: cat.replace('_', ' ').toUpperCase() }))
-        );
-        if (state.selectedWireIndex >= state.wireItems.length) state.selectedWireIndex = 0;
-      }
-      const flat = state.wireItems || [];
-      const wire = document.getElementById('live-news-wire');
-      const countEl = document.getElementById('wire-count');
-      countEl.textContent = String(flat.length);
-
-      wire.classList.toggle('hidden', !state.wireOpen);
-      document.getElementById('wire-toggle-btn').textContent = state.wireOpen ? 'Hide Wire' : 'Show Wire';
-
-      if (!flat.length) {
-        wire.innerHTML = `<div class="text-xs text-slate-500 font-mono col-span-full py-4">No live headlines in data.json yet.</div>`;
-        return;
-      }
-
-      wire.innerHTML = flat.slice(0, 6).map((item, idx) => {
-        const active = idx === state.selectedWireIndex;
-        const tickers = (item.affected_tickers || []).slice(0, 4).map(t =>
+      document.getElementById('wire-grid').innerHTML = items.map((item, idx) => {
+        const selected = idx === state.selectedIndex;
+        const sevDot = item.severity === 'red' ? 'bg-rose-500' : 'bg-amber-400';
+        const tickers = (item.affected_tickers || []).slice(0, 5).map(t =>
           `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">${t}</span>`
         ).join('');
         return `
-          <div onclick="selectWireEvent(${idx}, true)" class="rounded-xl p-3.5 transition cursor-pointer border ${active ? 'bg-slate-900 border-sky-400 ring-2 ring-sky-400/60' : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'}">
-            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
-              <span>${item.category}</span>
-              <span>${item.source || 'News'}</span>
+          <button onclick="selectEvent(${idx})" class="text-left rounded-xl p-3.5 border transition cursor-pointer ${
+            selected
+              ? 'bg-slate-900 border-sky-400 ring-2 ring-sky-400/50'
+              : 'bg-slate-900/60 border-slate-800 hover:border-slate-600'
+          }">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5">
+              <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${sevDot}"></span>${item.source || 'Wire'}</span>
+              <span class="uppercase">${item.severity || 'watch'}</span>
             </div>
-            <div class="text-xs font-semibold text-white line-clamp-2 mb-2">${item.title}</div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex flex-wrap gap-1">${tickers}</div>
-              ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-[10px] font-mono text-sky-300 hover:underline shrink-0">Source ↗</a>` : ''}
-            </div>
-          </div>
+            <div class="text-xs font-semibold text-white line-clamp-2 mb-2.5">${item.title}</div>
+            <div class="flex flex-wrap gap-1">${tickers || '<span class="text-[10px] text-slate-500 font-mono">Macro</span>'}</div>
+          </button>
         `;
       }).join('');
     }
 
-    function applyDataJson(payload) {
-      if (!payload || typeof payload !== 'object') return;
-      const sc = currentScenario();
-      try {
-        if (payload.updated_at_pst || payload.updated_at) {
-          document.getElementById('last-refreshed').textContent = payload.updated_at_pst || payload.updated_at;
-          document.getElementById('sync-dot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot';
-        }
+    function renderImpactAndMatrix() {
+      const items = state.groupedWires[state.activeTab] || [];
+      const ev = items[state.selectedIndex] || null;
+      const panel = document.getElementById('impact-panel');
 
-        const byTicker = new Map((Array.isArray(payload.tickers) ? payload.tickers : []).map(t => [t.ticker, t]));
-        sc.stocks.forEach(row => {
-          const live = byTicker.get(row.ticker);
-          if (!live) return;
-          if (typeof live.price === 'number') row.price = live.price;
-          if (live.verified_anchor) row.verified_anchor = live.verified_anchor;
-          if (typeof live.change_5d_pct === 'number') row.perf5d = live.change_5d_pct;
-          if (typeof live.change_15d_pct === 'number') row.perf15d = live.change_15d_pct;
-          if (typeof live.change_1m_pct === 'number') row.perf1m = live.change_1m_pct;
-          if (Array.isArray(live.sparkline_5d) && live.sparkline_5d.length >= 2) row.spark5d = live.sparkline_5d;
-        });
-
-        renderLiveNews(payload.news_events);
-
-        if (state.filterByWire && state.wireItems?.[state.selectedWireIndex]) {
-          updateBannerFromItem(state.wireItems[state.selectedWireIndex], false);
-        } else if (payload.lead_headline && payload.lead_headline.title) {
-          updateBannerFromItem(payload.lead_headline, true);
-        }
-      } catch (e) {
-        console.error('applyDataJson error:', e);
+      if (!ev) {
+        document.getElementById('impact-title').textContent = 'No event selected';
+        document.getElementById('impact-summary').textContent = '';
+        document.getElementById('impact-tickers').innerHTML = '';
+        document.getElementById('impact-link').classList.add('hidden');
+        return;
       }
-      renderDashboard();
+
+      const isRed = ev.severity === 'red';
+      panel.className = `panel rounded-2xl p-5 border-l-4 ${isRed ? 'border-l-rose-500' : 'border-l-amber-400'} bg-slate-900/95`;
+      document.getElementById('impact-severity').textContent = isRed ? 'HIGH IMPACT' : 'WATCH';
+      document.getElementById('impact-severity').className = isRed
+        ? 'text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/40'
+        : 'text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/40';
+      document.getElementById('impact-source').textContent = ev.source || '';
+      document.getElementById('impact-date').textContent = ev.published || '';
+      document.getElementById('impact-title').textContent = ev.title || '';
+      document.getElementById('impact-summary').textContent = ev.stock_impact || 'No stock impact summary provided.';
+
+      const affected = ev.affected_tickers || [];
+      document.getElementById('impact-tickers').innerHTML = affected.map(t =>
+        `<span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-950 text-emerald-300 border border-slate-700">${t}</span>`
+      ).join('') || '<span class="text-xs font-mono text-slate-500">Broad / Macro</span>';
+
+      const link = document.getElementById('impact-link');
+      if (ev.url) {
+        link.href = ev.url;
+        link.classList.remove('hidden');
+      } else {
+        link.classList.add('hidden');
+      }
+
+      // Build Matrix rows
+      const list = state.showAllTickers || !affected.length
+        ? Array.from(state.tickersMap.keys())
+        : affected;
+
+      document.getElementById('matrix-count').textContent = String(list.length);
+      document.getElementById('matrix-subtitle').textContent = state.showAllTickers
+        ? 'Showing all tickers in data.json.'
+        : (affected.length ? `Filtered to ${affected.length} tickers from selected event.` : 'Event is macro-level — showing all tickers.');
+      document.getElementById('toggle-all-btn').textContent = state.showAllTickers ? 'Filter to Event' : 'Show All Tickers';
+
+      document.getElementById('matrix-body').innerHTML = list.map(sym => {
+        const live = state.tickersMap.get(sym.toUpperCase());
+        const hasLive = Boolean(live);
+        return `
+          <div class="grid grid-cols-2 md:grid-cols-12 gap-2 px-4 py-3 items-center hover:bg-slate-900/50 transition">
+            <div class="col-span-3">
+              <div class="font-mono font-semibold text-white text-sm">${sym}</div>
+              <div class="text-[11px] font-mono ${hasLive ? 'text-emerald-400' : 'text-amber-400'}">${hasLive ? (live.bucket || 'synced') : 'not in data.json'}</div>
+            </div>
+            <div class="md:col-span-2 text-right font-mono text-xs text-slate-200">${hasLive && typeof live.price === 'number' ? '$' + live.price.toFixed(2) : '—'}</div>
+            <div class="md:col-span-1 text-right text-xs">${hasLive ? fmtPct(live.change_5d_pct) : '—'}</div>
+            <div class="md:col-span-1 text-right text-xs">${hasLive ? fmtPct(live.change_15d_pct) : '—'}</div>
+            <div class="md:col-span-1 text-right text-xs">${hasLive ? fmtPct(live.change_1m_pct) : '—'}</div>
+            <div class="hidden md:block md:col-span-2">${hasLive ? renderSparkline(live.sparkline_5d, (live.change_5d_pct || 0) >= 0) : '<span class="block text-center text-[10px] font-mono text-slate-500">—</span>'}</div>
+            <div class="hidden md:block md:col-span-2 text-xs text-slate-300 truncate">${hasLive ? (live.divergence || live.note || '') : 'Add to update_data.py'}</div>
+          </div>
+        `;
+      }).join('') || '<div class="py-6 text-center text-xs text-slate-500">No tickers available.</div>';
     }
 
-    async function syncFromDataJson(showMsg = false) {
+    function selectTab(key) {
+      state.activeTab = key;
+      state.selectedIndex = 0;
+      state.showAllTickers = false;
+      renderTabs();
+      renderWires();
+      renderImpactAndMatrix();
+    }
+
+    function selectEvent(idx) {
+      state.selectedIndex = idx;
+      state.showAllTickers = false;
+      renderWires();
+      renderImpactAndMatrix();
+    }
+
+    function toggleShowAllTickers() {
+      state.showAllTickers = !state.showAllTickers;
+      renderImpactAndMatrix();
+    }
+
+    async function syncFromDataJson() {
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json();
-        applyDataJson(payload);
-        if (showMsg) showToast('Synced latest data.json');
-      } catch (err) {
-        document.getElementById('last-refreshed').textContent = 'Offline / fallback';
-        if (showMsg) showToast(`Sync failed: ${err.message}`);
+        const data = await res.json();
+
+        document.getElementById('last-refreshed').textContent = data.updated_at_pst || data.updated_at || 'Synced';
+        state.groupedWires = data.news_events || {};
+        state.tickersMap = new Map((data.tickers || []).map(t => [String(t.ticker || '').toUpperCase(), t]));
+
+        const keys = Object.keys(state.groupedWires);
+        if (!keys.includes(state.activeTab)) state.activeTab = keys[0] || '';
+
+        renderTabs();
+        renderWires();
+        renderImpactAndMatrix();
+      } catch (e) {
+        document.getElementById('last-refreshed').textContent = `Error: ${e.message}`;
       }
     }
 
-    function toggleWire() {
-      state.wireOpen = !state.wireOpen;
-      renderLiveNews();
-    }
-    function toggleExpand(ticker) { state.expandedTicker = state.expandedTicker === ticker ? null : ticker; renderDashboard(); }
-    function toggleChokepoint(id) { state.chokepointId = state.chokepointId === id ? null : id; renderDashboard(); }
-    function clearChokepointHighlight() { state.chokepointId = null; renderDashboard(); }
-    function setTimeframe(tf) { state.timeframe = tf; renderDashboard(); }
-    function handleSearch(q) { state.search = q.trim(); renderDashboard(); }
-    function setCatalystFilter(f) { state.catalystFilter = f; renderCatalysts(); }
-    function sortByCol(col) {
-      if (state.sortCol === col) state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
-      else { state.sortCol = col; state.sortDir = 'desc'; }
-      renderDashboard();
-    }
-    function toggleMorningBriefMode() {
-      state.morningBrief = !state.morningBrief;
-      document.getElementById('morning-brief-label').textContent = state.morningBrief ? 'Exit Brief Mode' : 'Morning Brief Mode';
-      renderDashboard();
-    }
-    function copyWatchlistTickers() {
-      const list = currentScenario().stocks.map(s => s.ticker).join(', ');
-      navigator.clipboard?.writeText(list);
-      showToast('Copied watchlist tickers');
-    }
-    function exportToCSV() {
-      const rows = currentScenario().stocks;
-      const csv = ['Ticker,Company,5D%,15D%,1M%,Price', ...rows.map(r => `${r.ticker},"${r.company}",${r.perf5d},${r.perf15d},${r.perf1m},${r.price || ''}`)].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'geostock-pulse.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Exported CSV');
-    }
-
-    function renderDashboard() {
-      const sc = currentScenario();
-      renderScenarioPills();
-      renderKPIs(sc);
-      renderCauseEffect(sc);
-      renderBucketFilters();
-      renderMatrix(sc);
-      renderCatalysts();
-    }
-
-    renderDashboard();
-    syncFromDataJson(false);
-    setInterval(() => syncFromDataJson(false), 60000);
+    syncFromDataJson();
   </script>
 </body>
 </html>
