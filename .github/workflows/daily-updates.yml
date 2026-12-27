@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: geostock-pulse-update
   cancel-in-progress: false
@@ -26,3 +28,12 @@ jobs:
           git add data.json
           git diff --staged --quiet || git commit -m "chore: daily data.json update"
           git push
+          - name: Configure Pages
+     uses: actions/configure-pages@v4
+   - name: Upload artifact
+     uses: actions/upload-pages-artifact@v3
+     with:
+       path: '.'
+   - name: Deploy to GitHub Pages
+     id: deployment
+     uses: actions/deploy-pages@v4
