@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:33:02+00:00",
+  "updated_at": "2026-12-27T18:38:59+00:00",
   "alert_schedule": "05:00 PST",
   "lead_headline": {
     "status": "LIVE ALERT",
@@ -438,5 +438,5 @@
       }
     ]
   },
-  "updated_at_pst": "Dec 27, 2026 \u00b7 10:33:02 AM PST"
+  "updated_at_pst": "Dec 27, 2026 \u00b7 10:38:59 AM PST"
 }
