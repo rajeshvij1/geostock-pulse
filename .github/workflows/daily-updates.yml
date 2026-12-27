@@ -2,7 +2,7 @@ name: Daily GeoStock Pulse Update
 
 on:
   schedule:
-    - cron: '17 13 * * *' # 5:17 AM PST daily
+    - cron: '*/5 14-21 * * 1-5' # Every 5 min, Mon–Fri market hours (UTC)
   workflow_dispatch:
 
 permissions:
