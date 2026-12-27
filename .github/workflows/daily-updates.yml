@@ -40,27 +40,29 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet data.json; then
-            echo "No data changes detected."
-          else
-            python - <<'PY'
+          python - <<'PY'
 import json, subprocess, sys
-head_raw = subprocess.check_output(["git", "show", "HEAD:data.json"], text=True)
-head_obj = json.loads(head_raw)
 with open("data.json", "r", encoding="utf-8") as f:
     cur_obj = json.load(f)
-head_obj.pop("updated_at", None)
-head_obj.pop("updated_at_pst", None)
-cur_obj.pop("updated_at", None)
-cur_obj.pop("updated_at_pst", None)
-if head_obj == cur_obj:
-    print("Only timestamp changed; skipping commit.")
-    sys.exit(0)
+try:
+    head_raw = subprocess.check_output(["git", "show", "HEAD:data.json"], text=True)
+    head_obj = json.loads(head_raw)
+except Exception:
+    head_obj = None
+if head_obj is not None:
+    h = dict(head_obj)
+    c = dict(cur_obj)
+    h.pop("updated_at", None)
+    h.pop("updated_at_pst", None)
+    c.pop("updated_at", None)
+    c.pop("updated_at_pst", None)
+    if h == c:
+        print("Only timestamp changed; skipping commit.")
+        sys.exit(0)
 subprocess.check_call(["git", "add", "data.json"])
 subprocess.check_call(["git", "commit", "-m", "chore: update data.json (10m cron)"])
 subprocess.check_call(["git", "push", "origin", "main"])
 PY
-          fi
 
       - name: Stage site bundle
         run: |
