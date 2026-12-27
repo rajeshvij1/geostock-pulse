@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-12-27T18:38:59+00:00",
-  "alert_schedule": "05:00 PST",
+  "updated_at": "2026-12-27T18:45:00+00:00",
+  "updated_at_pst": "Dec 27, 2026 · 10:45:00 AM PST",
+  "alert_schedule": "Every 10m (Cron)",
   "lead_headline": {
     "status": "LIVE ALERT",
-    "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs \u2014 MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
+    "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs — MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
     "severity": "red",
     "source": "Tom's Hardware",
     "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNRWxuVUZrczBfS0tFQWZpS3c0VGY1ZEFiZ2t5enBDS0NzdHhOVEQ0Q1BfdDVVa3kwNGhqS3hxUkVnMmk5LW9mZTdXMVpYMHg4N3FERkxJclNGa0Zod0NHVDlQRWdyRzZQc3ZMVDc1V242VW5PZ3NUd2V6RVR1TkRCY1ZNVnNxdEd5MW5XaU81RU93bzhaN2kxOEhGZGdRdGNqenYxXzhVNl9TOWQ1QjVGOEgwLXlIMWZZX1NLTGRqd3hLQU83S2RIeFY1akdlYThBZnBmRHJMZjhZX3FjRVB4RldGX3dHUE1MV1VOeE81VkFLTEtGT1BUd1IySE51ejRWYVVVbW5qaHFRQnluZVF2ODFyWmwwX08xcDVWR3JBcjZ4UTNyLU10U3RkamZ3WVAzcEhDbGVMTWEyTVJQZEVHRTVTOVd0SmhnTG5fOHZWblRFWUxPNlJncnFqbjRXc2g4THc?oc=5",
@@ -12,10 +13,11 @@
       "USAR",
       "CRML",
       "UUUU",
+      "UAMY",
       "SLI",
       "LAC"
     ],
-    "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+    "stock_impact": "Supply tightening / retaliation risk — potential tailwind for ex-China miners, cost headwind for EV/defense."
   },
   "cliffs": [
     {
@@ -56,15 +58,50 @@
       "divergence": "High Risk / Volatility",
       "note": "ECMA signature suspense & export-compliance sensitivity.",
       "priced_in_stage": "Run-Up",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "Strong 5D bounce off 1M lows (+13.2%). Wait for signature/veto clarity before chasing.",
       "sparkline_5d": [
         141.22,
         141.44,
         134.93,
         140.81,
         141.83
+      ]
+    },
+    {
+      "ticker": "UAMY",
+      "bucket": "critical",
+      "verified_anchor": "2026-12-24",
+      "price": 2.74,
+      "change_5d_pct": 26.3,
+      "change_15d_pct": 35.6,
+      "change_1m_pct": 6.2,
+      "divergence": "Policy Rebound",
+      "note": "Domestic antimony/critical-mineral beneficiary on quota crackdown.",
+      "priced_in_stage": "Momentum",
+      "sparkline_5d": [
+        2.17,
+        2.18,
+        2.97,
+        2.7,
+        2.74
+      ]
+    },
+    {
+      "ticker": "KLAC",
+      "bucket": "hedge",
+      "verified_anchor": "2026-12-24",
+      "price": 138.6,
+      "change_5d_pct": -9.3,
+      "change_15d_pct": -2.5,
+      "change_1m_pct": -1.6,
+      "divergence": "Pullback / Squeeze",
+      "note": "Wafer inspection & lithography ecosystem sensitivity.",
+      "priced_in_stage": "Watch",
+      "sparkline_5d": [
+        152.82,
+        147.04,
+        138.4,
+        140.57,
+        138.6
       ]
     },
     {
@@ -78,9 +115,6 @@
       "divergence": "Price Up / Policy Watch",
       "note": "Magnet/battery supply chain & China retaliation overhang.",
       "priced_in_stage": "Run-Up",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "Moderately extended over 5D (+7.1%) ahead of Jan 10 truce; watch China retaliation headlines.",
       "sparkline_5d": [
         393.33,
         391.54,
@@ -98,11 +132,8 @@
       "change_15d_pct": -0.3,
       "change_1m_pct": -2.8,
       "divergence": "Tariff Pass-Through",
-      "note": "Hardware assembly & tariff exposure; replace nulls with latest close.",
-      "priced_in_stage": "Unpriced / Verify",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "Fill latest close & 5D % to check if tariff risk is already priced in.",
+      "note": "Hardware assembly & tariff exposure.",
+      "priced_in_stage": "Verify",
       "sparkline_5d": [
         337.76,
         342.01,
@@ -121,10 +152,7 @@
       "change_1m_pct": 1.5,
       "divergence": "Macro Hedge",
       "note": "Safe-haven demand during truce brinkmanship.",
-      "priced_in_stage": "Early (Base)",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "Pre-event hedge candidate ahead of Jan 10 truce and Feb 9 tariff windows.",
+      "priced_in_stage": "Base",
       "sparkline_5d": [
         333.99,
         331.29,
@@ -136,23 +164,20 @@
     {
       "ticker": "UCO",
       "bucket": "hedge",
-      "verified_anchor": "2026-12-24",
-      "price": 46.24,
+      "verified_anchor": "2026-12-26",
+      "price": 46.94,
       "change_5d_pct": -1.5,
       "change_15d_pct": -6.6,
       "change_1m_pct": -5.1,
       "divergence": "2x Leveraged Swing",
       "note": "High volatility drag; reacts to energy/sanctions shocks.",
       "priced_in_stage": "Event-Driven",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "2x leveraged decay risk; use only for short tactical shocks, not pre-cliff holds.",
       "sparkline_5d": [
         47.02,
         48.06,
         49.75,
         47.44,
-        46.24
+        46.94
       ]
     },
     {
@@ -164,11 +189,8 @@
       "change_15d_pct": 0.5,
       "change_1m_pct": 3.6,
       "divergence": "Core Spillover",
-      "note": "Mega-cap tech concentration overlaps with SPY and single names.",
+      "note": "Mega-cap tech concentration overlaps with SPY.",
       "priced_in_stage": "Core / Neutral",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "Baseline benchmark; tracks broad spillover rather than single-event alpha.",
       "sparkline_5d": [
         668.66,
         672.5,
@@ -186,11 +208,8 @@
       "change_15d_pct": 0.5,
       "change_1m_pct": 3.6,
       "divergence": "Core Spillover",
-      "note": "Broad index benchmark; check overlap with VOO.",
+      "note": "Broad index benchmark.",
       "priced_in_stage": "Core / Neutral",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "Baseline benchmark; overlaps heavily with VOO.",
       "sparkline_5d": [
         727.39,
         731.48,
@@ -198,34 +217,12 @@
         734.44,
         740.23
       ]
-    },
-    {
-      "ticker": "FDRXX",
-      "bucket": "stabilizer",
-      "verified_anchor": "2026-12-24",
-      "price": 1.0,
-      "change_5d_pct": 0.0,
-      "change_15d_pct": 0.0,
-      "change_1m_pct": null,
-      "divergence": "Cash / Dry Powder",
-      "note": "Low direct geopolitical beta.",
-      "priced_in_stage": "Dry Powder",
-      "volume_ratio_20d": null,
-      "rsi_14": null,
-      "pre_event_note": "Reserve cash for post-headline dips or unpriced beneficiary entries.",
-      "sparkline_5d": [
-        1.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
-      ]
     }
   ],
   "news_events": {
     "rare_earths": [
       {
-        "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs \u2014 MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
+        "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs — MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
         "source": "Tom's Hardware",
         "published": "Sat, 26 Dec 2026 13:30:00 GMT",
         "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNRWxuVUZrczBfS0tFQWZpS3c0VGY1ZEFiZ2t5enBDS0NzdHhOVEQ0Q1BfdDVVa3kwNGhqS3hxUkVnMmk5LW9mZTdXMVpYMHg4N3FERkxJclNGa0Zod0NHVDlQRWdyRzZQc3ZMVDc1V242VW5PZ3NUd2V6RVR1TkRCY1ZNVnNxdEd5MW5XaU81RU93bzhaN2kxOEhGZGdRdGNqenYxXzhVNl9TOWQ1QjVGOEgwLXlIMWZZX1NLTGRqd3hLQU83S2RIeFY1akdlYThBZnBmRHJMZjhZX3FjRVB4RldGX3dHUE1MV1VOeE81VkFLTEtGT1BUd1IySE51ejRWYVVVbW5qaHFRQnluZVF2ODFyWmwwX08xcDVWR3JBcjZ4UTNyLU10U3RkamZ3WVAzcEhDbGVMTWEyTVJQZEVHRTVTOVd0SmhnTG5fOHZWblRFWUxPNlJncnFqbjRXc2g4THc?oc=5",
@@ -235,26 +232,11 @@
           "USAR",
           "CRML",
           "UUUU",
+          "UAMY",
           "SLI",
           "LAC"
         ],
-        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
-      },
-      {
-        "title": "China brings new rules in rare earth metals oversupply as US tightens AI chip export controls: 10 times f - The Times of India",
-        "source": "The Times of India",
-        "published": "Sun, 27 Dec 2026 08:50:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxPZUF4WnNDakl3SmNrUThoQUcwNFJKWk5ndjZGb3BRMXNJU3A4VFRkaVVfZkp3UmpNWEE3VzVGZGJQM2FTaDNKX3FISkJsV0RSWUp2dDNPUlNPYVg0YXRDSURzWXpJbVRXT3Z2QW91bWFHdy1FMjNyUkNCQ0hlNk9NR3V6bzZrXzhEN2RYWkNBS1M1c05HOVhvcVZQWmFsc3luQW5yS2x2SFZFQlY3bVFsZzF4cFliRjlEYm5zeWpKMm5KeDBaOFJKbTFZa0sxUGk1OWI1TmdqSlFLU0hjTEd0WktPQUNFclcyQ1Jmd3VMVUdlbnFuWVg1cE44Mk1WRjl2TzZlMTJxbjN5NnVPUExnX3JJUHlSWFBrTDRJRGtUTWR3ZUxMWXpFNkdoSGZKUmczWFk00gG4AkFVX3lxTE84UDVyY2VMTjYzM013LWhHU29CcU1DbS1VNHVNT1JpNWhZRV9qaWh0VW5MR3lfSV9SVGVyUjI0V0VMaFpWWkd2cVc5eF96RUctTjE0S1J2aElsazFSbk1rUXhXakg5Y3VnZmNxUGxweV9uczhpUkRuRWZvUC1JMmpDMFpueHpHTHhySFhJbUNTNG9XS19JU2M2R2tta0V0dG8xWTVYSTRTeFhrZkJoSHZmbV9oZWhtMlJUbDVaeUZJOHNTemFObnBCNDRJa1kzNFVuaThrUTJwMlEzc2x4NjhyVXlpU0tRZGVfczA2ZVI3U1JsU0FnNGpsaTVrcEMtZ3JlcDZNNUl1aFNnb1kxaERpcF90WkZNek8tUjNOYnRMSDlBYy1vS0M5Vk83OS1Rd1lYRmVMREdPeQ?oc=5",
-        "severity": "red",
-        "affected_tickers": [
-          "MP",
-          "USAR",
-          "CRML",
-          "UUUU",
-          "SLI",
-          "LAC"
-        ],
-        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+        "stock_impact": "Supply tightening / retaliation risk — potential tailwind for ex-China miners, cost headwind for EV/defense."
       },
       {
         "title": "US-China Truce Extension Leaves Rare Earth Supply Tied to Chinese Licenses - Crux Investor",
@@ -267,41 +249,15 @@
           "USAR",
           "CRML",
           "UUUU",
-          "SLI",
-          "LAC"
+          "UAMY"
         ],
-        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
-      },
-      {
-        "title": "US-China trade truce extension dispels fears of rare earth ban - Asia Times",
-        "source": "Asia Times",
-        "published": "Thu, 24 Dec 2026 22:29:10 GMT",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZWlkQzNZMGRVOURaVHlmbGhOYkVPd0xBcjZpV1hpQmdYZW82dWFjMVZqTGVMbGZPdEN2QnZDVmR2TklpZDNzc01EcF9XeTVKd3V6cWg1ZVFkRE1sa1hVQXBBLXRydWxLcF8zNk5MM0RONFBsVF9yQWNscUMtSUV6U1k1LW96Si1VUjZzbzBnbmZyV0lsa2JzdA?oc=5",
-        "severity": "red",
-        "affected_tickers": [
-          "MP",
-          "USAR",
-          "CRML",
-          "UUUU",
-          "SLI",
-          "LAC"
-        ],
-        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
-      },
-      {
-        "title": "Seven Critical Minerals Could Choke the Clean Energy Boom, and China Holds the Keys - Energy News Beat",
-        "source": "Energy News Beat",
-        "published": "Sun, 27 Dec 2026 18:05:28 GMT",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNckV3czhQRHJzUXNOU0dHSXN6RW5XRHk1YVNwSjNiajBSRjZONkV1QnNrcC1wanFpODJMbE5MaHFtUGdWcXlqYXEyTzd1cGxLamxHVVJobE9WOGZZUGw3cllRY2ZlUW1zWVlsMXN3NVV2NEhpZHpDSVc3Sy1FdGtrdUo5R0xRaFVHU1pjNXdwZnE3dXJzTnNqMjFEOEFNLW5tVDV5Z0FZdnBLdmI5UVF1RWphNjQtVFlxb0JpVC14U2VfbjI3SWc?oc=5",
-        "severity": "amber",
-        "affected_tickers": [],
-        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
+        "stock_impact": "Licensing overhang remains active ahead of the Jan 10 review."
       }
     ],
     "semiconductors": [
       {
-        "title": "U.S. Export Control Bill Could Widen AI Gap With China by Two Months - \uc870\uc120\uc77c\ubcf4",
-        "source": "\uc870\uc120\uc77c\ubcf4",
+        "title": "U.S. Export Control Bill Could Widen AI Gap With China by Two Months - 조선일보",
+        "source": "조선일보",
         "published": "Sun, 27 Dec 2026 15:41:12 GMT",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcTk0aVJ1OXVLRlRJQ0xiMVZjNnFFZXVfQTgzeERyM0VJb2thcE0yalVjV05KblJHcEJrQjI1Vk1kckRGM0I0djRMb1N3NjdDdXV3UHBIUHNKMkpZc19WYnh5ek5EUnNScW52eEUyOHNjR1VhVFBfeHFCckFmZjJ6a3ZOaTFPeVk4?oc=5",
         "severity": "red",
@@ -309,84 +265,15 @@
           "NVDA",
           "AMD",
           "AVGO",
-          "ASML"
-        ],
-        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
-      },
-      {
-        "title": "Trump says will not veto US chip export control bill - AFP.com",
-        "source": "AFP.com",
-        "published": "Fri, 25 Dec 2026 00:06:09 GMT",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWU5SU1BxSDFYYjhjWUlPOFRBUHhNeWJndjVVekdIZ2g1Z2NOVHJIeE8zby1GbFhEZ2Q1ODYzU1AzRjJmcTlxM0xPaHBkU1RHcGlNMnpsbEQ2Yk9kVi1rcUctSldwT2xvU1J5Z1J1Zi0tOVIyOHRlVTR4Ykh0dFNvWA?oc=5",
-        "severity": "red",
-        "affected_tickers": [
-          "NVDA",
-          "AMD",
-          "AVGO",
-          "ASML"
-        ],
-        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
-      },
-      {
-        "title": "US Semiconductor Export Control Act Slows China's AI Chase\u2026 US Lead Could Widen by 2.5 Months - BigGo Finance",
-        "source": "BigGo Finance",
-        "published": "Sat, 26 Dec 2026 04:25:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ZMDJkVm5JQXg4eHlQaGtTT01kcEtsUzVka3J1bmNpN195UF8yLWtzSW1uMUU3aFZ0dHJ0d2hTMzBFRl9LaFV1c2daLWRYTGFyN244ZTRmWE9CM0lwa2lvaGtqRnFDZ092R2NDOUtYSjB5ZU9CQmc?oc=5",
-        "severity": "red",
-        "affected_tickers": [
-          "NVDA",
-          "AMD",
-          "AVGO",
-          "ASML"
-        ],
-        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
-      },
-      {
-        "title": "Trump tells NBC he will sign chip export control legislation - Politico",
-        "source": "Politico",
-        "published": "Thu, 24 Dec 2026 21:40:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNkoyT0FEcFh2M2xRY0ktSjRKNnZlcHhlSGZfcGNtYU5OQU1EUW5BZTBENVU2bGNGcXJ6dEJQbGJ1d05xM0RwaHpoRzBpcmFBcDRrZG8yZ3BYQWZRR01OcUdSZ01HZ1NrbTIwbVhCYVhlRVdOaVpIUlVtdDNIVU9ySmNiS0hDdHh5Zmt5bzh4RGlYQ2pqOGtBdmNwRnZ1MzNuLXpSNmNSTS1KRkctbnFN?oc=5",
-        "severity": "red",
-        "affected_tickers": [
-          "NVDA",
-          "AMD",
-          "AVGO",
-          "ASML"
-        ],
-        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
-      },
-      {
-        "title": "Closing Loopholes: How the US Congress Is Expanding Chip Export Controls - orfonline.org",
-        "source": "orfonline.org",
-        "published": "Sat, 26 Dec 2026 13:51:31 GMT",
-        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNFpNX0d1V0N1V2hxRDhZcXJ1TkhZZ2RTTmdWVEVQamlpMGhuVWk3MXlNT0dockZPS1R0ZHJWd3hqa2ZHd2J3U3daRi10Q3gzdlBFUlV3NmpTdERObE9WNkJwUTlpY29RcnFrZEpvTjhyd0ZoX2hrZ1dGVFFIcVpmUmZnV2s1cG13WmoyNFloM1JQUUR4bnVFWjEyV25lRXhrLW0tTWxlY2JMUQ?oc=5",
-        "severity": "red",
-        "affected_tickers": [
-          "NVDA",
-          "AMD",
-          "AVGO",
-          "ASML"
+          "ASML",
+          "KLAC"
         ],
         "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
       }
     ],
     "tariffs_truce": [
       {
-        "title": "Stocks Rise After U.S., China Extend Trade Truce - WSJ",
-        "source": "WSJ",
-        "published": "Sun, 27 Dec 2026 18:20:28 GMT",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNb1hweEVvbFZLOXE2TjBPbTlzV0dmanlDVUx6enROdzBGUUdsZWF1SnhkRHVvMmpGS2pWb1V1aW1zNnVlbXJLXzBJNjREWXF5MzBEQ1dld0pGNXdmY1JiU29ia2tULTBGNGV1QmpST0ZhazM4enJmTlJPSFljWUhpN0x1bFNPRDFORkY1dXBGN2dldXEydzFuLWhCbXFJT2FHTU5ncEhiUQ?oc=5",
-        "severity": "amber",
-        "affected_tickers": [
-          "TSLA",
-          "AAPL",
-          "LMT",
-          "ZIM"
-        ],
-        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
-        "title": "Experts weigh economic impact of Trump\u2019s US-China trade truce - Fox News",
+        "title": "Experts weigh economic impact of Trump’s US-China trade truce - Fox News",
         "source": "Fox News",
         "published": "Sun, 27 Dec 2026 16:44:23 GMT",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UYnE2QkFVUUt0blMzX2V1clZxQVhYeS1Wd2FWQWd3cHVMeU52RTVscDBzSDVpdS1pZWJpVDVjeDdvcUZPUnRGU0JjTjRzVEF4UzRWV1dn?oc=5",
@@ -394,49 +281,229 @@
         "affected_tickers": [
           "TSLA",
           "AAPL",
-          "LMT",
-          "ZIM"
+          "VOO",
+          "SPY"
         ],
         "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
-        "title": "U.S. and China extend trade truce for 6 months - NPR",
-        "source": "NPR",
-        "published": "Fri, 25 Dec 2026 09:46:55 GMT",
-        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZzRHa2c0cnFxSWhxMFZrSUdpalhGT1FzYWpuV2lmM1czSmlyZUFNRDA1dnFkX0x3RGI0TUtuaXUtM1NwSXFHYWF2UXY3b1FKajc4am1kUHA1UXBnbHVhMC1zWXk0QlZMVjRSYzYzaWJ0Z0VDdUJGVUV0RDhIMnRUcE1sa3RKTW85YmRXcXk5U2dhcmV2?oc=5",
-        "severity": "amber",
-        "affected_tickers": [
-          "TSLA",
-          "AAPL",
-          "LMT",
-          "ZIM"
-        ],
-        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
-        "title": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
-        "source": "AP News",
-        "published": "Thu, 24 Dec 2026 19:02:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5",
-        "severity": "amber",
-        "affected_tickers": [
-          "TSLA",
-          "AAPL",
-          "LMT",
-          "ZIM"
-        ],
-        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
-        "title": "China completes US trade probes as American farmers face uncertainty over 2027 exports - AgroLatam",
-        "source": "AgroLatam",
-        "published": "Sun, 27 Dec 2026 12:48:58 GMT",
-        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVHNzc004eDQycktMRGppdG0yZGJhMllXd3M1WUVIal9zSndoWEpSRXcxMUhwdG8yOU1QdXc4WFdMb18xOVA4V0dYQUFtdHFoX0VWLWNtdkZkNVBuazhGSzNaNlFRcEdEUV9LcmF2aFZtY3l5cW5aM2N4TmRoSHJVYllDNWdfbWNoMEFMN08tMFB2VE5MNExUM3lQbEdLZGxSSFRlZkE0M0Vhd1hVYkExd0RhTHhXaDJGcXdod3JfSQ?oc=5",
-        "severity": "red",
-        "affected_tickers": [],
-        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
       }
     ]
-  },
-  "updated_at_pst": "Dec 27, 2026 \u00b7 10:38:59 AM PST"
+  }
 }
+```[cite: 8]
+
+### 3. `index.html`
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoStock Pulse — Geopolitical Supply-Chain &amp; Market Impact Analyzer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2310b981'/></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0f17;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.05) 0px, transparent 40%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .panel { background: #111827; border: 1px solid rgba(148, 163, 184, 0.14); }
+    .panel-glass { background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <header class="sticky top-0 z-40 panel-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold">G</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white">GeoStock <span class="text-emerald-400">Pulse</span></h1>
+          <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 live-dot"></span>
+            <span>Last Refreshed: <span id="last-refreshed">Syncing...</span></span>
+            <span class="hidden sm:inline text-slate-600">|</span>
+            <span class="hidden sm:inline">Auto-Sync: 10m Cron</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="copyWatchlistTickers()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition cursor-pointer">Copy Watchlist Tickers</button>
+        <button onclick="exportToCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition cursor-pointer">Export CSV</button>
+        <button onclick="syncFromDataJson()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">Refresh Now</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+    <section id="lead-banner" class="hidden panel rounded-2xl p-4 border-l-4 border-l-rose-500 bg-slate-900">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="lead-status" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/40">LIVE ALERT</span>
+            <span id="lead-source" class="text-[11px] font-mono text-slate-300"></span>
+          </div>
+          <a id="lead-headline-title" href="#" target="_blank" rel="noopener" style="color:#f8fafc" class="text-sm sm:text-base font-semibold hover:text-emerald-300 transition"></a>
+          <p id="lead-impact" class="text-xs text-slate-200 mt-1"></p>
+        </div>
+        <div id="lead-tickers" class="flex flex-wrap gap-1.5 shrink-0"></div>
+      </div>
+    </section>
+
+    <section id="kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></section>
+
+    <section class="panel rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+            <span>Geopolitical Risk Monitor</span>
+            <span id="matrix-count" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Synced from data.json every 10 minutes.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
+            <button onclick="setTimeframe('5d')" data-tf="5d" class="tf-btn px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer">5D</button>
+            <button onclick="setTimeframe('15d')" data-tf="15d" class="tf-btn px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer">15D</button>
+            <button onclick="setTimeframe('1m')" data-tf="1m" class="tf-btn px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer">1M</button>
+          </div>
+          <input id="stock-search" type="text" placeholder="Search ticker..." oninput="state.search=this.value.trim().toLowerCase(); renderMatrix();" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 w-40" />
+        </div>
+      </div>
+      <div id="stock-matrix-body" class="divide-y divide-slate-800/70"></div>
+    </section>
+
+    <section class="panel rounded-2xl p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm sm:text-base font-semibold text-white">Live Geopolitical Wire</h2>
+        <button id="wire-toggle-btn" onclick="state.wireOpen=!state.wireOpen; renderWire();" class="px-3 py-1 rounded-lg text-xs bg-slate-900 border border-slate-700 text-slate-200 cursor-pointer">Hide Wire</button>
+      </div>
+      <div id="wire-tabs" class="flex flex-wrap gap-1.5 mb-3"></div>
+      <div id="live-news-wire" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+  </main>
+
+  <script>
+    const state = { timeframe: '5d', search: '', tickers: [], newsEvents: {}, activeTab: '', wireOpen: true };
+    function fmtPct(v) {
+      if (typeof v !== 'number' || isNaN(v)) return '<span class="text-slate-500">—</span>';
+      const cls = v > 0 ? 'text-emerald-400' : v < 0 ? 'text-rose-400' : 'text-slate-400';
+      return `<span class="font-mono ${cls}">${v > 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
+    }
+    function renderSparkline(values, positive) {
+      if (!Array.isArray(values) || values.length < 2) return '<span class="text-slate-600 text-[10px]">—</span>';
+      const w = 88, h = 24, pad = 2;
+      const min = Math.min(...values), max = Math.max(...values);
+      const span = max - min || 1;
+      const pts = values.map((v, i) => `${(pad + (i / (values.length - 1)) * (w - pad * 2)).toFixed(1)},${(h - pad - ((v - min) / span) * (h - pad * 2)).toFixed(1)}`).join(' ');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="mx-auto"><polyline fill="none" stroke="${positive ? '#34d399' : '#fb7185'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+    }
+    function setTimeframe(tf) { state.timeframe = tf; renderMatrix(); }
+    function renderKPIs() {
+      const rows = state.tickers;
+      const top = [...rows].sort((a, b) => (b.change_5d_pct ?? -999) - (a.change_5d_pct ?? -999))[0];
+      const worst = [...rows].sort((a, b) => (a.change_1m_pct ?? 999) - (b.change_1m_pct ?? 999))[0];
+      document.getElementById('kpi-strip').innerHTML = `
+        <div class="panel rounded-2xl p-4"><div class="text-[10px] font-mono text-slate-400">RISK POSTURE</div><div class="text-lg font-bold text-white mt-1">ELEVATED</div></div>
+        <div class="panel rounded-2xl p-4"><div class="text-[10px] font-mono text-slate-400">NEXT CLIFF</div><div class="text-lg font-bold font-mono text-amber-300 mt-1">Jan 10, 2027</div></div>
+        <div class="panel rounded-2xl p-4"><div class="text-[10px] font-mono text-slate-400">TOP MOVER (5D)</div><div class="text-lg font-bold font-mono text-emerald-400 mt-1">${top ? `${top.ticker} ${top.change_5d_pct >= 0 ? '+' : ''}${top.change_5d_pct}%` : '—'}</div></div>
+        <div class="panel rounded-2xl p-4"><div class="text-[10px] font-mono text-slate-400">WEAKEST (1M)</div><div class="text-lg font-bold font-mono text-rose-400 mt-1">${worst ? `${worst.ticker} ${worst.change_1m_pct}%` : '—'}</div></div>
+      `;
+    }
+    function renderMatrix() {
+      document.querySelectorAll('.tf-btn').forEach(b => {
+        b.className = `tf-btn px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer ${b.dataset.tf === state.timeframe ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'}`;
+      });
+      const rows = state.tickers.filter(t => !state.search || t.ticker.toLowerCase().includes(state.search) || (t.divergence || '').toLowerCase().includes(state.search));
+      document.getElementById('matrix-count').textContent = String(rows.length);
+      document.getElementById('stock-matrix-body').innerHTML = rows.map(r => {
+        const val = state.timeframe === '15d' ? r.change_15d_pct : state.timeframe === '1m' ? r.change_1m_pct : r.change_5d_pct;
+        return `
+          <div class="grid grid-cols-2 md:grid-cols-12 gap-2 px-4 py-3 items-center hover:bg-slate-900/50">
+            <div class="col-span-2 md:col-span-3"><div class="font-mono font-semibold text-white">${r.ticker}</div><div class="text-[11px] text-slate-400">${r.divergence || ''}</div></div>
+            <div class="text-right md:col-span-2 font-mono text-xs text-slate-200">${typeof r.price === 'number' ? '$' + r.price.toFixed(2) : '—'}</div>
+            <div class="md:col-span-1 text-right text-xs">${fmtPct(r.change_5d_pct)}</div>
+            <div class="md:col-span-1 text-right text-xs">${fmtPct(r.change_15d_pct)}</div>
+            <div class="md:col-span-1 text-right text-xs">${fmtPct(r.change_1m_pct)}</div>
+            <div class="hidden md:block md:col-span-2">${renderSparkline(r.sparkline_5d, (val ?? 0) >= 0)}</div>
+            <div class="hidden md:block md:col-span-2 text-xs text-slate-400 truncate">${r.verified_anchor || ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+    function renderWire() {
+      const keys = Object.keys(state.newsEvents || {});
+      if (!keys.includes(state.activeTab)) state.activeTab = keys[0] || '';
+      document.getElementById('wire-tabs').innerHTML = keys.map(k => `
+        <button onclick="state.activeTab='${k}'; renderWire();" class="px-3 py-1 rounded-full text-xs font-mono border cursor-pointer ${k === state.activeTab ? 'bg-sky-500/20 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-800 text-slate-400'}">${k.replace(/_/g, ' ').toUpperCase()}</button>
+      `).join('');
+      const grid = document.getElementById('live-news-wire');
+      grid.classList.toggle('hidden', !state.wireOpen);
+      document.getElementById('wire-toggle-btn').textContent = state.wireOpen ? 'Hide Wire' : 'Show Wire';
+      const items = state.newsEvents[state.activeTab] || [];
+      grid.innerHTML = items.map(item => `
+        <div class="rounded-xl p-3.5 bg-slate-900/70 border border-slate-800">
+          <div class="text-[10px] font-mono text-slate-400 mb-1">${item.source || 'News'}</div>
+          <div class="text-xs font-semibold text-white mb-2">${item.title}</div>
+          <div class="text-[11px] text-slate-300">${item.stock_impact || ''}</div>
+        </div>
+      `).join('');
+    }
+    function copyWatchlistTickers() { navigator.clipboard?.writeText(state.tickers.map(t => t.ticker).join(', ')); }
+    function exportToCSV() {
+      const csv = ['Ticker,Price,5D%,15D%,1M%', ...state.tickers.map(t => `${t.ticker},${t.price ?? ''},${t.change_5d_pct ?? ''},${t.change_15d_pct ?? ''},${t.change_1m_pct ?? ''}`)].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'geostock-pulse.csv'; a.click();
+      URL.revokeObjectURL(url);
+    }
+    async function syncFromDataJson() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        document.getElementById('last-refreshed').textContent = data.updated_at_pst || data.updated_at || 'Synced';
+        document.getElementById('sync-dot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot';
+        state.tickers = Array.isArray(data.tickers) ? data.tickers : [];
+        state.newsEvents = data.news_events || {};
+        if (data.lead_headline?.title) {
+          const b = document.getElementById('lead-banner');
+          b.classList.remove('hidden');
+          document.getElementById('lead-status').textContent = data.lead_headline.status || 'LIVE ALERT';
+          document.getElementById('lead-source').textContent = data.lead_headline.source || '';
+          const a = document.getElementById('lead-headline-title');
+          a.textContent = data.lead_headline.title;
+          a.href = data.lead_headline.url || '#';
+          a.style.color = '#f8fafc';
+          document.getElementById('lead-impact').textContent = data.lead_headline.stock_impact || '';
+          document.getElementById('lead-tickers').innerHTML = (data.lead_headline.affected_tickers || []).map(t => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 text-emerald-300 border border-slate-700">${t}</span>`).join('');
+        }
+        renderKPIs(); renderMatrix(); renderWire();
+      } catch (e) {
+        document.getElementById('last-refreshed').textContent = `Offline (${e.message})`;
+      }
+    }
+    syncFromDataJson();
+    setInterval(syncFromDataJson, 600000);
+  </script>
+</body>
+</html>
+```[cite: 7]
