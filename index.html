@@ -103,7 +103,7 @@
               </h1>
               <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
-                <span>Last Refreshed: Dec 23, 2026</span>
+                <spanLast Refreshed: <span id="last-refreshed">Loading...</span>
                 <span class="hidden sm:inline text-slate-600">|</span>
                 <span class="hidden sm:inline text-slate-400">Daily Alert: 5:00 AM PST</span>
               </div>
@@ -1565,5 +1565,19 @@ Include 4 to 6 stocks across "direct", "secondary", and "beneficiary" buckets wi
       renderAll();
     });
   </script>
+  <script>
+  fetch('./data.json?t=' + Date.now())
+    .then(res => res.json())
+    .then(data => {
+      if (data.updated_at) {
+        const d = new Date(data.updated_at);
+        const formatted = d.toLocaleDateString('en-US', {
+          month: 'short', day: 'numeric', year: 'numeric'
+        });
+        document.getElementById('last-refreshed').textContent = formatted;
+      }
+    })
+    .catch(err => console.error('Failed to load data.json:', err));
+</script>
 </body>
 </html>
