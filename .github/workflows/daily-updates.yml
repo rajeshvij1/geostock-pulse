@@ -1,72 +1,294 @@
-name: Daily GeoStock Pulse Update
+{
+  "updated_at": "2026-12-27T18:59:00+00:00",
+  "updated_at_pst": "Dec 27, 2026 · 10:59:00 AM PST",
+  "alert_schedule": "Every 10m (Cron)",
+  "lead_headline": {
+    "status": "LIVE ALERT",
+    "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs — MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
+    "severity": "red",
+    "source": "Tom's Hardware",
+    "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNRWxuVUZrczBfS0tFQWZpS3c0VGY1ZEFiZ2t5enBDS0NzdHhOVEQ0Q1BfdDVVa3kwNGhqS3hxUkVnMmk5LW9mZTdXMVpYMHg4N3FERkxJclNGa0Zod0NHVDlQRWdyRzZQc3ZMVDc1V242VW5PZ3NUd2V6RVR1TkRCY1ZNVnNxdEd5MW5XaU81RU93bzhaN2kxOEhGZGdRdGNqenYxXzhVNl9TOWQ1QjVGOEgwLXlIMWZZX1NLTGRqd3hLQU83S2RIeFY1akdlYThBZnBmRHJMZjhZX3FjRVB4RldGX3dHUE1MV1VOeE81VkFLTEtGT1BUd1IySE51ejRWYVVVbW5qaHFRQnluZVF2ODFyWmwwX08xcDVWR3JBcjZ4UTNyLU10U3RkamZ3WVAzcEhDbGVMTWEyTVJQZEVHRTVTOVd0SmhnTG5fOHZWblRFWUxPNlJncnFqbjRXc2g4THc?oc=5",
+    "affected_tickers": [
+      "MP",
+      "USAR",
+      "CRML",
+      "UUUU",
+      "UAMY",
+      "SLI",
+      "LAC"
+    ],
+    "stock_impact": "Supply tightening / retaliation risk — potential tailwind for ex-China miners, cost headwind for EV/defense."
+  },
+  "cliffs": [
+    {
+      "date": "2027-01-01",
+      "label": "Pentagon magnet sourcing rules & waiver scrutiny",
+      "tier": "high"
+    },
+    {
+      "date": "2027-01-10",
+      "label": "U.S.-China trade truce / rare-earth suspension check",
+      "tier": "critical"
+    },
+    {
+      "date": "2027-01-27",
+      "label": "Antimony, gallium & germanium pause expiration",
+      "tier": "high"
+    },
+    {
+      "date": "2027-02-09",
+      "label": "Section 232 drone-component tariff step-up",
+      "tier": "watch"
+    }
+  ],
+  "leverage_baseline": {
+    "refined_rare_earth_share_pct": 91,
+    "sintered_magnet_share_pct": 94,
+    "primary_channel": "licensing delays & targeted industrial fines"
+  },
+  "tickers": [
+    {
+      "ticker": "NVDA",
+      "bucket": "critical",
+      "verified_anchor": "2026-12-24",
+      "price": 141.83,
+      "change_5d_pct": 2.9,
+      "change_15d_pct": -5.8,
+      "change_1m_pct": -4.9,
+      "divergence": "High Risk / Volatility",
+      "note": "ECMA signature suspense & export-compliance sensitivity.",
+      "priced_in_stage": "Run-Up",
+      "sparkline_5d": [
+        141.22,
+        141.44,
+        134.93,
+        140.81,
+        141.83
+      ]
+    },
+    {
+      "ticker": "UAMY",
+      "bucket": "critical",
+      "verified_anchor": "2026-12-24",
+      "price": 2.74,
+      "change_5d_pct": 26.3,
+      "change_15d_pct": 35.6,
+      "change_1m_pct": 6.2,
+      "divergence": "Policy Rebound",
+      "note": "Domestic antimony/critical-mineral beneficiary on quota crackdown.",
+      "priced_in_stage": "Momentum",
+      "sparkline_5d": [
+        2.17,
+        2.18,
+        2.97,
+        2.7,
+        2.74
+      ]
+    },
+    {
+      "ticker": "KLAC",
+      "bucket": "hedge",
+      "verified_anchor": "2026-12-24",
+      "price": 138.6,
+      "change_5d_pct": -9.3,
+      "change_15d_pct": -2.5,
+      "change_1m_pct": -1.6,
+      "divergence": "Pullback / Squeeze",
+      "note": "Wafer inspection & lithography ecosystem sensitivity.",
+      "priced_in_stage": "Watch",
+      "sparkline_5d": [
+        152.82,
+        147.04,
+        138.4,
+        140.57,
+        138.6
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "bucket": "critical",
+      "verified_anchor": "2026-12-24",
+      "price": 393.52,
+      "change_5d_pct": 4.7,
+      "change_15d_pct": -7.4,
+      "change_1m_pct": 3.5,
+      "divergence": "Price Up / Policy Watch",
+      "note": "Magnet/battery supply chain & China retaliation overhang.",
+      "priced_in_stage": "Run-Up",
+      "sparkline_5d": [
+        393.33,
+        391.54,
+        392.16,
+        394.02,
+        393.52
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "bucket": "critical",
+      "verified_anchor": "2026-12-24",
+      "price": 345.67,
+      "change_5d_pct": 5.2,
+      "change_15d_pct": -0.3,
+      "change_1m_pct": -2.8,
+      "divergence": "Tariff Pass-Through",
+      "note": "Hardware assembly & tariff exposure.",
+      "priced_in_stage": "Verify",
+      "sparkline_5d": [
+        337.76,
+        342.01,
+        341.54,
+        342.43,
+        345.67
+      ]
+    },
+    {
+      "ticker": "GLD",
+      "bucket": "hedge",
+      "verified_anchor": "2026-12-24",
+      "price": 332.44,
+      "change_5d_pct": -2.0,
+      "change_15d_pct": -3.0,
+      "change_1m_pct": 1.5,
+      "divergence": "Macro Hedge",
+      "note": "Safe-haven demand during truce brinkmanship.",
+      "priced_in_stage": "Base",
+      "sparkline_5d": [
+        333.99,
+        331.29,
+        329.68,
+        331.31,
+        332.44
+      ]
+    },
+    {
+      "ticker": "UCO",
+      "bucket": "hedge",
+      "verified_anchor": "2026-12-26",
+      "price": 46.94,
+      "change_5d_pct": -1.5,
+      "change_15d_pct": -6.6,
+      "change_1m_pct": -5.1,
+      "divergence": "2x Leveraged Swing",
+      "note": "High volatility drag; reacts to energy/sanctions shocks.",
+      "priced_in_stage": "Event-Driven",
+      "sparkline_5d": [
+        47.02,
+        48.06,
+        49.75,
+        47.44,
+        46.94
+      ]
+    },
+    {
+      "ticker": "VOO",
+      "bucket": "index",
+      "verified_anchor": "2026-12-24",
+      "price": 680.68,
+      "change_5d_pct": 3.3,
+      "change_15d_pct": 0.5,
+      "change_1m_pct": 3.6,
+      "divergence": "Core Spillover",
+      "note": "Mega-cap tech concentration overlaps with SPY.",
+      "priced_in_stage": "Core / Neutral",
+      "sparkline_5d": [
+        668.66,
+        672.5,
+        669.94,
+        675.39,
+        680.68
+      ]
+    },
+    {
+      "ticker": "SPY",
+      "bucket": "index",
+      "verified_anchor": "2026-12-24",
+      "price": 740.23,
+      "change_5d_pct": 3.3,
+      "change_15d_pct": 0.5,
+      "change_1m_pct": 3.6,
+      "divergence": "Core Spillover",
+      "note": "Broad index benchmark.",
+      "priced_in_stage": "Core / Neutral",
+      "sparkline_5d": [
+        727.39,
+        731.48,
+        728.7,
+        734.44,
+        740.23
+      ]
+    }
+  ],
+  "news_events": {
+    "rare_earths": [
+      {
+        "title": "China threatens shutdowns and 10x fines for rare earth quota violators as it girds for retaliation against US chip curbs — MIIT standardizes penalties nationwide to curb off-channel supply - Tom's Hardware",
+        "source": "Tom's Hardware",
+        "published": "Sat, 26 Dec 2026 13:30:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNRWxuVUZrczBfS0tFQWZpS3c0VGY1ZEFiZ2t5enBDS0NzdHhOVEQ0Q1BfdDVVa3kwNGhqS3hxUkVnMmk5LW9mZTdXMVpYMHg4N3FERkxJclNGa0Zod0NHVDlQRWdyRzZQc3ZMVDc1V242VW5PZ3NUd2V6RVR1TkRCY1ZNVnNxdEd5MW5XaU81RU93bzhaN2kxOEhGZGdRdGNqenYxXzhVNl9TOWQ1QjVGOEgwLXlIMWZZX1NLTGRqd3hLQU83S2RIeFY1akdlYThBZnBmRHJMZjhZX3FjRVB4RldGX3dHUE1MV1VOeE81VkFLTEtGT1BUd1IySE51ejRWYVVVbW5qaHFRQnluZVF2ODFyWmwwX08xcDVWR3JBcjZ4UTNyLU10U3RkamZ3WVAzcEhDbGVMTWEyTVJQZEVHRTVTOVd0SmhnTG5fOHZWblRFWUxPNlJncnFqbjRXc2g4THc?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "MP",
+          "USAR",
+          "CRML",
+          "UUUU",
+          "UAMY",
+          "SLI",
+          "LAC"
+        ],
+        "stock_impact": "Supply tightening / retaliation risk — potential tailwind for ex-China miners, cost headwind for EV/defense."
+      },
+      {
+        "title": "US-China Truce Extension Leaves Rare Earth Supply Tied to Chinese Licenses - Crux Investor",
+        "source": "Crux Investor",
+        "published": "Sat, 26 Dec 2026 11:51:12 GMT",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZHJNQlRfc1BVM0tTQjZDcm15NEZhRTIySEhHd1lzb3lfZ1ZNOVpHbnNDdzhuV212bnVNYU5UX2ZBWGF4VFJYQlFKSWdoRk1zLVhtaXFRUFR4Zm95ZmhFZW40dk1SU1RUNmxUcUtiN3hBOTdiclIxeEV5aUEtYUtQV2hTRm5ZUmFTdEs5Y2l2Ry1ONUZuVlY4d0NuQ3ZTSXlmdU00QjRIWFlzLWVXUnc?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "MP",
+          "USAR",
+          "CRML",
+          "UUUU",
+          "UAMY"
+        ],
+        "stock_impact": "Licensing overhang remains active ahead of the Jan 10 review."
+      }
+    ],
+    "semiconductors": [
+      {
+        "title": "U.S. Export Control Bill Could Widen AI Gap With China by Two Months - 조선일보",
+        "source": "조선일보",
+        "published": "Sun, 27 Dec 2026 15:41:12 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcTk0aVJ1OXVLRlRJQ0xiMVZjNnFFZXVfQTgzeERyM0VJb2thcE0yalVjV05KblJHcEJrQjI1Vk1kckRGM0I0djRMb1N3NjdDdXV3UHBIUHNKMkpZc19WYnh5ek5EUnNScW52eEUyOHNjR1VhVFBfeHFCckFmZjJ6a3ZOaTFPeVk4?oc=5",
+        "severity": "red",
+        "affected_tickers": [
+          "NVDA",
+          "AMD",
+          "AVGO",
+          "ASML",
+          "KLAC"
+        ],
+        "stock_impact": "Licensing, hardware-restriction, and allied-alignment friction for AI accelerators and lithography."
+      }
+    ],
+    "tariffs_truce": [
+      {
+        "title": "Experts weigh economic impact of Trump’s US-China trade truce - Fox News",
+        "source": "Fox News",
+        "published": "Sun, 27 Dec 2026 16:44:23 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UYnE2QkFVUUt0blMzX2V1clZxQVhYeS1Wd2FWQWd3cHVMeU52RTVscDBzSDVpdS1pZWJpVDVjeDdvcUZPUnRGU0JjTjRzVEF4UzRWV1dn?oc=5",
+        "severity": "amber",
+        "affected_tickers": [
+          "TSLA",
+          "AAPL",
+          "VOO",
+          "SPY"
+        ],
+        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      }
+    ]
+  }
+}
+```[cite: 3]
 
-on:
-  schedule:
-    - cron: '*/10 * * * *'
-  workflow_dispatch:
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: geostock-pulse-pipeline
-  cancel-in-progress: false
-
-jobs:
-  update-data:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install yfinance feedparser pytz
-
-      - name: Update market and geopolitical data
-        run: python update_data.py
-
-      - name: Commit updated data.json if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          if git diff --staged --quiet; then
-            echo "No data.json changes to commit."
-          else
-            git commit -m "chore: update data.json (10m cron)"
-            git push origin main
-          fi
-
-      - name: Stage site bundle
-        run: |
-          rm -rf _site
-          mkdir -p _site
-          cp index.html _site/index.html
-          cp data.json _site/data.json
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: update-data
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+Commit that directly to `main` (replacing `data.json` completely, not appending), then re-run **Daily GeoStock Pulse Update** in **Actions**[cite: 3].
