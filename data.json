@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:36:27+00:00",
+  "updated_at": "2026-12-27T17:58:13+00:00",
   "alert_schedule": "05:00 PST",
   "lead_headline": {
     "status": "LIVE ALERT",
@@ -273,10 +273,10 @@
         "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
       },
       {
-        "title": "Japan Unveils $2.3B Deep-Sea Rare Earth Plan to Cut China Reliance - ClashReport",
-        "source": "ClashReport",
-        "published": "Sun, 27 Dec 2026 00:33:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1phLXRkbFFPSnVaOGNvT25uUFh2aGRsS2ctaUxFMnFuX1hTckZBOEV3cy1nWjd5dWEwalBUTEFPdjhmT21JM0lXTXFNQW55TUJtV2l5WThtNHZIbGdzOGNUV1F2VnkyNDA3TjdNVnBqNThZd1paS2FtWS1NZmFhc2kxSTRPSm4wUHk1UXZpMDFPdi1tNEo5YkFrSHVlLVhsbXAxQXl6aEFGRHdLcDdCX3hHdlRvVUE?oc=5",
+        "title": "US-China trade truce extension dispels fears of rare earth ban - Asia Times",
+        "source": "Asia Times",
+        "published": "Thu, 24 Dec 2026 22:29:10 GMT",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZWlkQzNZMGRVOURaVHlmbGhOYkVPd0xBcjZpV1hpQmdYZW82dWFjMVZqTGVMbGZPdEN2QnZDVmR2TklpZDNzc01EcF9XeTVKd3V6cWg1ZVFkRE1sa1hVQXBBLXRydWxLcF8zNk5MM0RONFBsVF9yQWNscUMtSUV6U1k1LW96Si1VUjZzbzBnbmZyV0lsa2JzdA?oc=5",
         "severity": "red",
         "affected_tickers": [
           "MP",
@@ -289,10 +289,10 @@
         "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
       },
       {
-        "title": "US-China trade truce extension dispels fears of rare earth ban - Asia Times",
-        "source": "Asia Times",
-        "published": "Thu, 24 Dec 2026 22:29:10 GMT",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZWlkQzNZMGRVOURaVHlmbGhOYkVPd0xBcjZpV1hpQmdYZW82dWFjMVZqTGVMbGZPdEN2QnZDVmR2TklpZDNzc01EcF9XeTVKd3V6cWg1ZVFkRE1sa1hVQXBBLXRydWxLcF8zNk5MM0RONFBsVF9yQWNscUMtSUV6U1k1LW96Si1VUjZzbzBnbmZyV0lsa2JzdA?oc=5",
+        "title": "Japan Unveils $2.3B Deep-Sea Rare Earth Plan to Cut China Reliance - ClashReport",
+        "source": "ClashReport",
+        "published": "Sun, 27 Dec 2026 00:33:00 GMT",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1phLXRkbFFPSnVaOGNvT25uUFh2aGRsS2ctaUxFMnFuX1hTckZBOEV3cy1nWjd5dWEwalBUTEFPdjhmT21JM0lXTXFNQW55TUJtV2l5WThtNHZIbGdzOGNUV1F2VnkyNDA3TjdNVnBqNThZd1paS2FtWS1NZmFhc2kxSTRPSm4wUHk1UXZpMDFPdi1tNEo5YkFrSHVlLVhsbXAxQXl6aEFGRHdLcDdCX3hHdlRvVUE?oc=5",
         "severity": "red",
         "affected_tickers": [
           "MP",
@@ -393,6 +393,15 @@
         "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
       },
       {
+        "title": "The Morning Risk Report: U.S. and China Renew Trade Pause for Six Months - WSJ",
+        "source": "WSJ",
+        "published": "Sun, 27 Dec 2026 15:45:31 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVnFTdHRwSlprVjJJeDVXd0RoVVltRGdUdThIYUNIZ1ZrcExWTTZxa3E5SEdhelZlczVuRHdNbm85Z1dJNU1feVZtYmNXNUV1b2dsWFR3MDRWeGsxbENPTlhxNEp5QkZHZmR0THZLbEJwd0ZwV2haeUtOTEk4S0ZPMlRtQVpnUzZfNTBESjgtYWpYYVpCa2xzWEt2b2Y0ZWliNV83QmhSSDc5RHRlbmRpLUEwemZSb3RpOGNjcmxEZ1Q?oc=5",
+        "severity": "amber",
+        "affected_tickers": [],
+        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
+      },
+      {
         "title": "U.S. and China extend trade truce for 6 months - NPR",
         "source": "NPR",
         "published": "Fri, 25 Dec 2026 09:46:55 GMT",
@@ -428,17 +437,8 @@
           "ZIM"
         ],
         "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
-        "title": "China completes U.S. trade barrier probes, holds back findings - CNBC",
-        "source": "CNBC",
-        "published": "Sun, 27 Dec 2026 10:54:10 GMT",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPTUZIbm9xR3JXQVlsS3NHNko0MG5XYzFxWEVHZFJBRWVNOUJhWC0xNVVDVDhNcFYyemdXbHlEZDhsbkt1Y0RVQXBZbnlXdWhfWlFqbHdKNjdVbnNlU1Z4NEtGaFRNMmlLWHp3b2tyYk40WGFFYjJqQXhvM1VtNDA3RG9nbU9fNXYzbEdKZnVBS3g4Q1lKS25JUDdwcHPSAaIBQVVfeXFMTnl4LU1ORTJUQ3pEZ05CelhsZFZodldvUzRRMWxxZmhZZ0pkTW9pQ2xNTUJDMlJQT3JaeDU5UkN0MDdCMGFXQkV2VUZ0N2RBSHh5clhhZFF2Y3NtTEJnODhsRGhFcE5IcG9veVZZNHBmalRpZFoxZUstSkUyM0RpOGtaRDM3VTNYeDRmbndlejIyMnhyOEF5UjFuOVhaYk1ibFFn?oc=5",
-        "severity": "red",
-        "affected_tickers": [],
-        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
       }
     ]
   },
-  "updated_at_pst": "Dec 27, 2026 \u00b7 09:36:27 AM PST"
+  "updated_at_pst": "Dec 27, 2026 \u00b7 09:58:13 AM PST"
 }
