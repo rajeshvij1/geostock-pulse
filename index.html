@@ -103,9 +103,9 @@
               </h1>
               <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
-                <span>Last Refreshed: Dec 23, 2026</span>
+                <span id="last-refreshed-label">Last Refreshed: Dec 23, 2026</span>
                 <span class="hidden sm:inline text-slate-600">|</span>
-                <span class="hidden sm:inline text-slate-400">Daily Alert: 5:00 AM PST</span>
+                <span class="hidden sm:inline text-slate-400">Live Poll: 10m</span>
               </div>
             </div>
           </div>
@@ -844,7 +844,7 @@
       const stocks = s.stocks || [];
       const sorted = [...stocks].sort((a, b) => (b.perf5d || 0) - (a.perf5d || 0));
       const topUp = sorted[0] || { ticker: '—', perf5d: 0 };
-      const topDown = sorted[sorted.length - 1] || { ticker: '—', perf5d: 0 };
+      const lowest1m = [...stocks].sort((a, b) => (a.perf1m || 0) - (b.perf1m || 0))[0] || { ticker: '—', perf1m: 0 };
 
       const riskColorMap = {
         rose: 'text-rose-400 border-rose-500/30 bg-rose-500/10',
@@ -882,8 +882,8 @@
         <div class="panel rounded-2xl p-3.5 sm:p-4">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Highest-Risk Holding (1M)</div>
           <div class="flex items-baseline justify-between gap-2">
-            <span class="text-lg sm:text-xl font-bold font-mono text-white">${[...stocks].sort((a, b) => (a.perf1m || 0) - (b.perf1m || 0))[0]?.ticker || '—'}</span>
-            <span class="text-xs font-mono font-semibold text-rose-400">${fmtPct([...stocks].sort((a, b) => (a.perf1m || 0) - (b.perf1m || 0))[0]?.perf1m || 0)}</span>
+            <span class="text-lg sm:text-xl font-bold font-mono text-white">${lowest1m.ticker}</span>
+            <span class="text-xs font-mono font-semibold text-rose-400">${fmtPct(lowest1m.perf1m)}</span>
           </div>
         </div>
       `;
@@ -1000,7 +1000,7 @@
       const container = document.getElementById('bucket-filters');
 
       const portfolioFilters = [
-        { key: 'all', label: 'All (19)' },
+        { key: 'all', label: `All (${(s.stocks || []).length})` },
         { key: 'red', label: 'Red Alert (Critical Exposure)' },
         { key: 'amber', label: 'Amber Alert (Policy-Swing / Hedge)' },
         { key: 'secondary', label: 'Secondary / Index Spillover' },
@@ -1142,7 +1142,7 @@
                   <div>
                     <div class="font-mono font-bold text-sm text-white flex items-center gap-1.5">
                       <span>${st.ticker}</span>
-                      ${st.verified ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Verified Dec 22 close"></span>' : ''}
+                      ${st.verified ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Verified close"></span>' : ''}
                     </div>
                     <div class="text-xs text-slate-400 truncate max-w-[160px]">${st.company}</div>
                   </div>
@@ -1557,12 +1557,88 @@ Include 4 to 6 stocks across "direct", "secondary", and "beneficiary" buckets wi
       }
     }
 
+    // =========================================================================
+    // 7. LIVE 10-MINUTE POLLER (./data/pulse.json)
+    // =========================================================================
+    const PULSE_REFRESH_MS = 10 * 60 * 1000;
+    const PULSE_URL = './data/pulse.json';
+    let pulseTimerId = null;
+
+    function applyLivePulsePayload(payload) {
+      if (!payload || typeof payload !== 'object') return;
+
+      const labelEl = document.getElementById('last-refreshed-label');
+      if (labelEl && payload.updatedAt) {
+        labelEl.textContent = `Last Refreshed: ${payload.updatedAt}`;
+      }
+
+      if (payload.scenarioMeta && typeof payload.scenarioMeta === 'object') {
+        const portfolio = state.scenarios.find((s) => s.id === 'portfolio');
+        if (portfolio) {
+          if (payload.scenarioMeta.riskLevel) portfolio.riskLevel = payload.scenarioMeta.riskLevel;
+          if (payload.scenarioMeta.daysToCatalyst) portfolio.daysToCatalyst = payload.scenarioMeta.daysToCatalyst;
+          if (payload.scenarioMeta.catalystSub) portfolio.catalystSub = payload.scenarioMeta.catalystSub;
+        }
+      }
+
+      if (Array.isArray(payload.stocks)) {
+        const byTicker = new Map(
+          payload.stocks
+            .filter((row) => row && row.ticker)
+            .map((row) => [String(row.ticker).toUpperCase(), row])
+        );
+
+        state.scenarios.forEach((scenario) => {
+          if (!scenario || !Array.isArray(scenario.stocks)) return;
+          scenario.stocks.forEach((stock) => {
+            const next = byTicker.get(String(stock.ticker || '').toUpperCase());
+            if (!next) return;
+            if (typeof next.perf5d === 'number') stock.perf5d = next.perf5d;
+            if (typeof next.perf15d === 'number') stock.perf15d = next.perf15d;
+            if (typeof next.perf1m === 'number') stock.perf1m = next.perf1m;
+            if (Array.isArray(next.spark5d)) stock.spark5d = next.spark5d;
+            if (Array.isArray(next.spark15d)) stock.spark15d = next.spark15d;
+            if (Array.isArray(next.spark1m)) stock.spark1m = next.spark1m;
+            if (typeof next.trendPill === 'string') stock.trendPill = next.trendPill;
+            if (typeof next.trendTone === 'string') stock.trendTone = next.trendTone;
+            if (typeof next.verified === 'boolean') stock.verified = next.verified;
+          });
+        });
+      }
+
+      if (Array.isArray(payload.catalysts) && payload.catalysts.length > 0) {
+        state.scenarios.forEach((scenario) => {
+          scenario.catalysts = payload.catalysts;
+        });
+      }
+
+      renderAll();
+    }
+
+    async function pollPulseJson() {
+      if (document.hidden) return;
+      try {
+        const res = await fetch(`${PULSE_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const payload = await res.json();
+        applyLivePulsePayload(payload);
+      } catch (err) {
+        console.warn('Pulse poll skipped:', err);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) pollPulseJson();
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeCustomModal();
     });
 
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
+      pollPulseJson();
+      pulseTimerId = setInterval(pollPulseJson, PULSE_REFRESH_MS);
     });
   </script>
 </body>
