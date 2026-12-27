@@ -1,9 +1,12 @@
 {
-  "updatedAt": "Dec 27, 2026 12:30 PM PT",
+  "updatedAt": "Dec 27, 2026 1:04 PM PT",
   "scenarioMeta": {
     "riskLevel": "ELEVATED",
+    "statusBadge": "ACTIVE RULE",
     "daysToCatalyst": "14d",
-    "catalystSub": "Jan 10 Truce Cliff"
+    "catalystSub": "Jan 10 Truce Cliff",
+    "summary": "Maps your 19 holdings against active ECMA AI chip controls, rare-earth retaliation risks, and Section 301 hearings.",
+    "alertNote": "Red Alert focus on NVDA, TSLA, and AAPL ahead of White House ECMA action and Jan 10 truce cliff."
   },
   "stocks": [
     {
