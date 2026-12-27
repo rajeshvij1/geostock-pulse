@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-27T16:28:37+00:00",
+  "updated_at": "2026-12-27T17:02:23+00:00",
   "alert_schedule": "05:00 PST",
- "lead_headline": {
+  "lead_headline": {
     "status": "ACTIVE ENFORCEMENT",
-    "title": "MIIT RARE-EARTH CRACKDOWN: 6–10× fines & shutdowns for quota violations (>30% over or unlicensed) + 10/100t recycling feedstock caps.",
+    "title": "MIIT RARE-EARTH CRACKDOWN: 6\u201310\u00d7 fines & shutdowns for quota violations (>30% over or unlicensed) + 10/100t recycling feedstock caps.",
     "severity": "red"
   },
   "cliffs": [
