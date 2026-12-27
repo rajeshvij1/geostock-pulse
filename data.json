@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T18:05:46+00:00",
+  "updated_at": "2026-12-27T18:12:51+00:00",
   "alert_schedule": "05:00 PST",
   "lead_headline": {
     "status": "LIVE ALERT",
@@ -289,20 +289,13 @@
         "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
       },
       {
-        "title": "Japan Unveils $2.3B Deep-Sea Rare Earth Plan to Cut China Reliance - ClashReport",
-        "source": "ClashReport",
-        "published": "Sun, 27 Dec 2026 00:33:00 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1phLXRkbFFPSnVaOGNvT25uUFh2aGRsS2ctaUxFMnFuX1hTckZBOEV3cy1nWjd5dWEwalBUTEFPdjhmT21JM0lXTXFNQW55TUJtV2l5WThtNHZIbGdzOGNUV1F2VnkyNDA3TjdNVnBqNThZd1paS2FtWS1NZmFhc2kxSTRPSm4wUHk1UXZpMDFPdi1tNEo5YkFrSHVlLVhsbXAxQXl6aEFGRHdLcDdCX3hHdlRvVUE?oc=5",
-        "severity": "red",
-        "affected_tickers": [
-          "MP",
-          "USAR",
-          "CRML",
-          "UUUU",
-          "SLI",
-          "LAC"
-        ],
-        "stock_impact": "Supply tightening / retaliation risk \u2014 potential tailwind for ex-China miners, cost headwind for EV/defense."
+        "title": "Seven Critical Minerals Could Choke the Clean Energy Boom, and China Holds the Keys - Energy News Beat",
+        "source": "Energy News Beat",
+        "published": "Sun, 27 Dec 2026 18:05:28 GMT",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNckV3czhQRHJzUXNOU0dHSXN6RW5XRHk1YVNwSjNiajBSRjZONkV1QnNrcC1wanFpODJMbE5MaHFtUGdWcXlqYXEyTzd1cGxLamxHVVJobE9WOGZZUGw3cllRY2ZlUW1zWVlsMXN3NVV2NEhpZHpDSVc3Sy1FdGtrdUo5R0xRaFVHU1pjNXdwZnE3dXJzTnNqMjFEOEFNLW5tVDV5Z0FZdnBLdmI5UVF1RWphNjQtVFlxb0JpVC14U2VfbjI3SWc?oc=5",
+        "severity": "amber",
+        "affected_tickers": [],
+        "stock_impact": "General macro/policy headline \u2014 monitor secondary spillover."
       }
     ],
     "semiconductors": [
@@ -440,5 +433,5 @@
       }
     ]
   },
-  "updated_at_pst": "Dec 27, 2026 \u00b7 10:05:46 AM PST"
+  "updated_at_pst": "Dec 27, 2026 \u00b7 10:12:51 AM PST"
 }
