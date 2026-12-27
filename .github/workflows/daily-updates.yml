@@ -36,30 +36,16 @@ jobs:
       - name: Update market and geopolitical data
         run: python update_data.py
 
-      - name: Commit updated data.json if changed (ignoring timestamp-only diffs)
+      - name: Commit updated data.json if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet data.json; then
-            echo "No data changes detected."
+          git add data.json
+          if git diff --staged --quiet; then
+            echo "No data.json changes to commit."
           else
-            python - <<'PY'
-import json, subprocess, sys
-head_raw = subprocess.check_output(["git", "show", "HEAD:data.json"], text=True)
-head_obj = json.loads(head_raw)
-with open("data.json", "r", encoding="utf-8") as f:
-    cur_obj = json.load(f)
-head_obj.pop("updated_at", None)
-head_obj.pop("updated_at_pst", None)
-cur_obj.pop("updated_at", None)
-cur_obj.pop("updated_at_pst", None)
-if head_obj == cur_obj:
-    print("Only timestamp changed; skipping commit.")
-    sys.exit(0)
-subprocess.check_call(["git", "add", "data.json"])
-subprocess.check_call(["git", "commit", "-m", "chore: update data.json (10m cron)"])
-subprocess.check_call(["git", "push", "origin", "main"])
-PY
+            git commit -m "chore: update data.json (10m cron)"
+            git push origin main
           fi
 
       - name: Stage site bundle
