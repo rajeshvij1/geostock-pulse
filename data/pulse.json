@@ -1,0 +1,20 @@
+{
+  "updatedAt": "Dec 27, 2026 · 12:10 PM PST",
+  "scenarioMeta": {
+    "riskLevel": "ELEVATED",
+    "daysToCatalyst": "14d",
+    "catalystSub": "Jan 10 Truce Cliff"
+  },
+  "stocks": [
+    {
+      "ticker": "NVDA",
+      "perf5d": 13.2,
+      "perf15d": -13.9,
+      "perf1m": -18.2,
+      "spark5d": [119.22, 124.5, 131.0, 141.4, 134.93],
+      "trendPill": "Bouncing Off Lows",
+      "trendTone": "amber",
+      "verified": true
+    }
+  ]
+}
