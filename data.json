@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T19:20:27.101877+00:00",
-  "updated_at_pst": "Dec 27, 2026 · 11:20:27 AM PST",
+  "updated_at": "2026-12-27T19:23:01.613008+00:00",
+  "updated_at_pst": "Dec 27, 2026 · 11:23:01 AM PST",
   "alert_schedule": "Every 10m (Cron)",
   "lead_headline": {
     "status": "LIVE ALERT",
@@ -368,38 +368,38 @@
         "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
       },
       {
-        "title": "China Completes Its US Trade-Barrier Investigations - Bloomberg.com",
-        "source": "Bloomberg.com",
-        "published": "Sun, 27 Dec 2026 09:56:02 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTGdDRS1kUXpPSEJWeDBaNzRJc19WTmpxX2pUVmtoUDNydm9JOTRWR053eW9hXzVDd196VFBhTUs2cExNVU5scTJNc1NnbVhVSGxUd2tjQkk5UGZxRkkxWkRjc3p6QUdnNXM1U2FaUnNhY21veUtXSGEtQkl4Z1NaMDlmX0NubTUyQWw0aVdWV29VU244R1ZCUzNTS1cwTkxic3hvMEtqcUtLclhkTm9kZy0zQWo?oc=5",
-        "severity": "amber",
-        "affected_tickers": [
-          "TSLA",
-          "AAPL",
-          "VOO",
-          "SPY"
-        ],
-        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
-        "title": "China Completes U.S. Trade Probes but Withholds Findings as AI Chip Tensions Escalate - TipRanks",
-        "source": "TipRanks",
-        "published": "Sun, 27 Dec 2026 14:05:12 GMT",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUUpzNkxuWkpzclpOaHptRWZBanR5Y3B5OEJFRHJqUHZLbV9DbGl6bW5tVFBtVks3VjhYRGowVXVYdWcwdHVveFBGN0tQMGZqWXRjd2x0OW1pSHNLYk0yYmtFWFNSVjlWbEdVNGdHazZtUzN0cFBwMmYxd0doczkzTEZ6Rk1sY1dQUE1LSTB5TXpjNTJOTi14aThuQjF1QlNkRmJjNXpHNUtETzZQQTN6Z2s4Mlo?oc=5",
-        "severity": "amber",
-        "affected_tickers": [
-          "TSLA",
-          "AAPL",
-          "VOO",
-          "SPY"
-        ],
-        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
-      },
-      {
         "title": "Rare earth stocks sink as US-China trade truce extension eases worries of global supply - Yahoo Finance",
         "source": "Yahoo Finance",
         "published": "Thu, 24 Dec 2026 13:51:43 GMT",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNazN3RHowSUtGbWExUGRiX3ZBMTFQNFFraU8yUmNOd3ZEQUpfdXE1Y3Q1UFk3UVZuVVBDSmdYRi03TVA1N2ktXzZMSkNXZ0ZWQS04aFBBTXluclFYUlpUaldFdGJvZUx2bW93NHozUUcyQ1lBYUdRRndYbmxWaHVFTXF3U0pBSFdJODFRQUVweEpsY05iMjBnZkV1WjRZZlJuczZJR1pMdUdGNnRBdGxjZGNzRXNIMU1NREtINA?oc=5",
+        "severity": "amber",
+        "affected_tickers": [
+          "TSLA",
+          "AAPL",
+          "VOO",
+          "SPY"
+        ],
+        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      },
+      {
+        "title": "Experts weigh economic impact of Trump’s US-China trade truce - Fox News",
+        "source": "Fox News",
+        "published": "Sun, 27 Dec 2026 16:44:23 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UYnE2QkFVUUt0blMzX2V1clZxQVhYeS1Wd2FWQWd3cHVMeU52RTVscDBzSDVpdS1pZWJpVDVjeDdvcUZPUnRGU0JjTjRzVEF4UzRWV1dn?oc=5",
+        "severity": "amber",
+        "affected_tickers": [
+          "TSLA",
+          "AAPL",
+          "VOO",
+          "SPY"
+        ],
+        "stock_impact": "Broad index volatility and China-exposed hardware, EV, defense, and shipping sensitivity."
+      },
+      {
+        "title": "China warns of global economic chaos over US chip law - BBC",
+        "source": "BBC",
+        "published": "Fri, 25 Dec 2026 14:01:20 GMT",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE44alk5MDBSbWNrU3JUYWtOeUM0M2FhWkZFQWZUMEp2THZaUVBzbGkyOC1Ra2EtMFRrYVFiQVF0S0RPUi1NZmJoQ2x0R1EzX0JpdHdJVFh6ZEdBd0U?oc=5",
         "severity": "amber",
         "affected_tickers": [
           "TSLA",
