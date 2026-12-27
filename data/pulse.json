@@ -1,5 +1,5 @@
 {
-  "updatedAt": "Dec 27, 2026 · 12:10 PM PST",
+  "updatedAt": "Dec 27, 2026 12:30 PM PT",
   "scenarioMeta": {
     "riskLevel": "ELEVATED",
     "daysToCatalyst": "14d",
@@ -12,8 +12,8 @@
       "perf15d": -13.9,
       "perf1m": -18.2,
       "spark5d": [119.22, 124.5, 131.0, 141.4, 134.93],
-      "trendPill": "Bouncing Off Lows",
-      "trendTone": "amber",
+      "spark15d": [156.67, 148.0, 139.2, 128.5, 134.93],
+      "spark1m": [165.05, 158.0, 149.5, 136.0, 134.93],
       "verified": true
     }
   ]
