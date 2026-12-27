@@ -1,10 +1,10 @@
 {
   "updated_at": "2026-12-27T16:28:37+00:00",
   "alert_schedule": "05:00 PST",
-  "lead_headline": {
-    "status": "PRE-CLIFF WATCH",
-    "title": "FEB 2027 DRONE COMPONENT CLIFF: Watch BOM & magnet friction ahead of Jan 10 truce expiration.",
-    "severity": "amber"
+ "lead_headline": {
+    "status": "ACTIVE ENFORCEMENT",
+    "title": "MIIT RARE-EARTH CRACKDOWN: 6–10× fines & shutdowns for quota violations (>30% over or unlicensed) + 10/100t recycling feedstock caps.",
+    "severity": "red"
   },
   "cliffs": [
     {
